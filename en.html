@@ -357,6 +357,17 @@ main .rag, footer .rag { text-align: left !important; }
 /* teli sorok: 5 kezelő egy sorban; a kalkulátor 6 kijelzője 3 + 3 */
 @media (min-width: 1000px) { #sim-altalanos-2d .ctrl { grid-template-columns: repeat(5, minmax(0, 1fr)); } .cx-ro.readout { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
+/* kereszthivatkozások a társ-tananyagokra („máshol is” dobozok) */
+.xref { margin: 22px 0 8px; padding: 12px 14px 14px; border: 1px dashed var(--line2, var(--line)); border-radius: 12px; background: var(--surface2, var(--card2)); }
+.xref-h { display: block; text-align: center; font: 700 11.5px/1.2 var(--f-mono, ui-monospace, monospace); letter-spacing: .08em; text-transform: uppercase; color: var(--muted, var(--mute)); margin: 0 0 10px; }
+.xref-list { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.xref a { flex: 1 1 260px; max-width: 440px; display: grid; grid-template-columns: auto 1fr; column-gap: 11px; align-items: center; padding: 9px 12px; border-radius: 10px; background: var(--surface, var(--card)); border: 1px solid var(--line); border-left: 4px solid var(--xc); text-decoration: none; color: var(--ink); transition: border-color .15s, transform .15s; }
+.xref a:hover { border-color: var(--xc); transform: translateY(-1px); }
+.xref .xa { grid-row: span 2; min-width: 34px; height: 34px; padding: 0 5px; border-radius: 8px; display: grid; place-items: center; font: 800 12px/1 var(--f-mono, ui-monospace, monospace); color: #fff; background: var(--xc); }
+.xref b { font-size: 13.5px; line-height: 1.25; }
+.xref small { color: var(--muted, var(--mute)); font-size: 12.5px; line-height: 1.35; text-align: left; hyphens: manual; }
+.xref { background: transparent; }
+
 /* ===== Kalkulátor és mintapéldák ===== */
 #kalkulator, #mintapeldak { --cvbg: #fcfbff; --grid: color-mix(in srgb, var(--plum2) 9%, transparent); --grid2: color-mix(in srgb, var(--plum2) 4.5%, transparent); }
 :root[data-theme="dark"] #kalkulator, :root[data-theme="dark"] #mintapeldak { --cvbg: #1a1326; }
@@ -749,7 +760,6 @@ main .eq .w > div { text-align: center !important; text-align-last: center; }   
   window.__boxTitles=run;
 })();
 </script>
-<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script><script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
 <a class="sr" href="#attekintes">Skip to content</a>
@@ -1051,6 +1061,8 @@ main .eq .w > div { text-align: center !important; text-align-last: center; }   
     <div class="case k3"><div class="yr">2015</div><div><h4>Oldsmar, Florida – a pool popping up</h4><p>After about 16 days of rain, the rim of a pool rose out of the ground first by 48 cm, then by 99 cm. Australian official guidance warns specifically that an empty pool, especially a fibreglass one, may “pop out” of the ground after a flood.</p></div></div>
     <div class="case k3"><div class="yr">19 cm</div><div><h4>Underground car park, southern China</h4><p>The base slab of the parking basement under a tower block rose by 0.194 m after heavy rain, poor drainage and loose backfill; about 47 columns cracked. Repair: pressure relief holes through the slab, pumping, additional load.</p></div></div>
     <div class="case k3"><div class="yr">≈1985</div><div><h4>Scaramanga dry dock, Greece</h4><p>The 1.2 m thick floor slab, held down by prestressed anchors, rose like a dome and cracked after the anchor strands broke by stress corrosion – the groundwater flooded the dock. It was then rebuilt with a pressure-relieved floor.</p></div></div>
+    <aside class="xref" aria-label="Related course materials"><span class="xref-h">Related topic elsewhere</span><div class="xref-list"><a href="https://munkaterhatarolasok.vercel.app/en#vizalatti" target="_blank" rel="noopener" style="--xc:#d38a12"><span class="xa">7.3</span><b>Excavation support ↗</b><small>Anchored underwater base slab: the bottom of the excavation against buoyancy</small></a><a href="https://melyalapozasok.vercel.app/en#egy-mikro" target="_blank" rel="noopener" style="--xc:#9b3cab"><span class="xa">6.1</span><b>Deep foundations ↗</b><small>Micropiles: as tension members anchoring a slab against uplift</small></a></div></aside>
+
     <div class="quiz k3" id="q3"><div class="qh"><h4>Quiz – uplift</h4><div class="dots"></div></div></div>
   </div>
 </section>
@@ -1114,6 +1126,8 @@ main .eq .w > div { text-align: center !important; text-align-last: center; }   
     <div class="case k4"><div class="yr">1972</div><div><h4>Po Shan Road, Hong Kong</h4><p>Rain of more than 200 mm a day on three consecutive days, and a 13 m deep unsupported cut at the toe of the slope: about 80 000 t of soil slid down in 7–10 seconds, and a 12-storey block of flats was torn off its foundation and collapsed. 67 people died.</p></div></div>
     <div class="case k4"><div class="yr">2009</div><div><h4>Lotus Riverside, Shanghai</h4><p>A 13-storey building on piles toppled over almost intact: an underground car park pit was dug on one side, and the excavated soil was heaped about 10 m high on the other side, on the creek bank. It was a piled building, and a later analysis disputes the official cause – but it shows the danger of “fill next to the building” well.</p></div></div>
     <div class="note"><b>Contrast: Transcona, 1913.</b> The Winnipeg grain elevator tilted to about 27° within 24 hours – but this was a bearing failure of the soil under the raft (bearing resistance, GEO), not a loss of overall stability and not overturning as a rigid body.</div>
+    <aside class="xref" aria-label="Related course materials"><span class="xref-h">Related topic elsewhere</span><div class="xref-list"><a href="https://munkaterhatarolasok.vercel.app/en#rezsu" target="_blank" rel="noopener" style="--xc:#d38a12"><span class="xa">1.4</span><b>Excavation support ↗</b><small>Sloped excavation: how much space the batter needs – slope or retaining wall?</small></a><a href="https://munkaterhatarolasok.vercel.app/en#szegezes" target="_blank" rel="noopener" style="--xc:#d38a12"><span class="xa">6</span><b>Excavation support ↗</b><small>Soil nailing: reinforcing a steep cut with nails, mesh and shotcrete</small></a></div></aside>
+
     <div class="quiz k4" id="q4"><div class="qh"><h4>Quiz – overall stability</h4><div class="dots"></div></div></div>
   </div>
 </section>
