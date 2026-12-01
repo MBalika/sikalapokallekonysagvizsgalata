@@ -211,5 +211,13 @@
     if (jumpTo(a.getAttribute('href').slice(1))) e.preventDefault();
   });
 
-  addEventListener('DOMContentLoaded', () => { initSorter(); initGloss(); });
+  // más oldalról horgonnyal érkezve (pl. /#foldellenallas) a cél a ragadós sávok alá kerüljön akkor is, ha a később felépülő tartalom elmozdítja; frissítéskor a keep-pos dönt
+  const arrive = () => {
+    const id = decodeURIComponent(location.hash.slice(1)); if (!id || id === 'top' || /^mp-\d/.test(id)) return;
+    const el = document.getElementById(id); if (!el || !el.closest('main')) return;
+    const nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+    if ((nav && nav.type === 'reload') || (window.__keepPos && window.__keepPos.restoring)) return;
+    jumpTo(id);
+  };
+  addEventListener('DOMContentLoaded', () => { initSorter(); initGloss(); requestAnimationFrame(arrive); });
 })();
