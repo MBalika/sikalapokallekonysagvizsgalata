@@ -4,8 +4,6 @@ e3c83ef	In the undrained case R<sub>d</sub> may be at most 0.4·V<sub>d</sub>.
 f60e92e	It needs significant compression – this is why only one half to two thirds may be counted.
 d1cfbb3	A later utility trench may remove the passive resistance in front of the footing.
 7e7c7ed	This is why it is only counted on if it is certain to remain.
-f9dd967	Sliding must be checked for both the short-term and the long-term state.
-6e29dad	For both the undrained (c<sub>u</sub>) and the drained (φ′) state.
 374e29d	A shear key always improves the safety against sliding.
 f331df3	With a shallow key, if the active pressure on it is also counted, the safety may even get worse – it helps most in strong soil and with a smooth base.
 4d9555c	The overturning verification is M<sub>dst;d</sub> ≤ M<sub>stb;d</sub>.
@@ -22,8 +20,6 @@ bcf3895	According to EC7, even if e > B/3 we may build without precautions if th
 1c9c90f	From the characteristic actions; the factors do not change it.
 3108662	Earlier Hungarian practice required e ≤ B/6.
 83896c0	The resultant had to stay within the kern.
-9550a8d	Under a permanent overturning action (e.g. earth pressure) lift-off of the base is less favourable than under short-term wind.
-cf77ea6	Under a permanent eccentric load the footing may gradually tilt.
 1f4207d	For a circular footing the radius of the kern is r/4.
 cb7754a	In UPL the factor on the uplift force is 1.1.
 d5c3fc1	1.00 – 1.1 is the EQU value.
@@ -36,15 +32,11 @@ d5c3fc1	1.00 – 1.1 is the EQU value.
 31e3b7e	The uplift force acts on the whole slab – but the soil resting on the projection adds load.
 e496319	Lowering the groundwater is only acceptable with a reliable, monitored system.
 185f63f	The pump may stop, the filter may clog – then the full uplift force returns.
-e10ca30	As regards uplift, the state during construction is often less favourable than the final state.
-b393054	There is no slab or cover yet; this is why the Kossuth Square excavation was flooded in 2013.
 5aeddca	A 30×15 m box, 6 m deep, under 5 m of water pressure gets an uplift force of about 22 500 kN.
 ec771c5	Overall stability only has to be checked for pile foundations.
 3381fb0	For shallow foundations too: near a slope, a pit, a bank or a cavity.
 5eb2e93	Loss of stability is often triggered by the combined load of several footings.
 5a49ecd	It is rarely caused by a single footing.
-353f37e	Overall stability is verified by a slip surface analysis.
-defcbd9	A slope stability calculation, searching for the critical slip surface.
 4f356d3	Even in layered soil the circular slip surface always governs.
 b73c1b5	Along a weak layer, a non-circular slip surface may govern.
 7be61ed	In DA-3 the factor on a variable load is 1.3.
@@ -58,7 +50,6 @@ c46d2a1	According to the Hungarian National Annex, design approach DA-2* is used
 47e6e0f	DA-2* (A1 + M1 + R2) for bearing resistance and sliding; DA-3 for overall stability.
 395e22a	The EQU, UPL and HYD limit states work with their own set of partial factors.
 3a46a23	Independently of the design approach (EN 1997-1, Annex A).
-7ecafe5	For hydraulic heave (HYD) the factor on an unfavourable permanent action is 1.1.
 5b4dd41	The footing dimensions (B, L) must be positive.
 c41f2f8	The foundation depth (D) must not be negative.
 70109d7	The footing height (h) must be positive.

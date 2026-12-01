@@ -81,6 +81,7 @@ sub { font-size: .7em; line-height: 0; }
 .tbtn.lang span { color: var(--ink2); }
 .tbtn.lang:hover span { background: var(--plumT); color: var(--ink); }
 @media (max-width: 900px) { .brand small, .top .hide-s { display: none; } }
+@media (max-width: 1000px) { .top .hide-m { display: none; } }
 @media (max-width: 560px) { .tbtn.lang { padding: 2px; } .tbtn.lang b { display: none; } .tbtn.lang span { min-width: 0; padding: 4px 8px; color: var(--ink); } }
 @media (max-width: 560px) { .top .wrap { gap: 8px; } .brand { white-space: normal; font-size: 14px; line-height: 1.12; min-width: 0; } .brand svg { width: 30px; height: 30px; } .tbtn { padding: 6px 11px; font-size: 13px; } }
 /* ---- igazolólap (ragadós sáv) ---- */
@@ -283,7 +284,7 @@ input[type=range]::-moz-range-thumb { width: 16px; height: 16px; border-radius: 
 .tf.ok { border-color: var(--ok); } .tf.no { border-color: var(--bad); }
 .tf.ok .fb, .tf.no .fb { display: block; }
 .tf .bt button.right { background: var(--ok); color: #fff; border-color: var(--ok); } .tf .bt button.wrong { background: var(--bad); color: #fff; border-color: var(--bad); }
-.tfbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; position: sticky; top: 114px; z-index: 5; background: var(--paper); padding: 12px 0 10px; box-shadow: 0 8px 12px -10px rgba(30, 21, 48, .25); }
+.tfbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; position: sticky; top: var(--stk, 114px); z-index: 5; background: var(--paper); padding: 12px 0 10px; box-shadow: 0 8px 12px -10px rgba(30, 21, 48, .25); }
 /* osztályozó játék */
 .sorter { display: grid; gap: 10px; }
 .scard { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; background: var(--paper); border: 1.5px solid var(--line); border-radius: var(--r2); padding: 10px 12px; }
@@ -327,7 +328,6 @@ footer p { text-align: center !important; text-wrap: balance; }
 .box ul, .note ul { margin: 6px 0 0; padding-left: 20px; }
 .box li { margin: 3px 0; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-@media (max-width: 820px) { .tfbar { top: 120px; } }
 /* támogatói logósáv */
 /* sortörés-védelem: képlet nem törhet meg */
 .nw, .eq .f, .formula { white-space: nowrap; }
@@ -368,6 +368,82 @@ main .rag, footer .rag { text-align: left !important; }
 .xref b { font-size: 13.5px; line-height: 1.25; }
 .xref small { color: var(--muted, var(--mute)); font-size: 12.5px; line-height: 1.35; text-align: left; hyphens: manual; }
 .xref { background: transparent; }
+
+/* ---- Teszt és fogalomtár: alfejezet-kicker, rendező játék, fogalomtár ---- */
+h3.th .tk { display: block; margin-bottom: 6px; font: 700 12.5px/1.2 var(--fd); letter-spacing: .09em; text-transform: uppercase; color: var(--mute); }
+#teszt h3.th:first-of-type { margin-top: 18px; }
+.srt { margin-top: 12px; padding: 18px 20px; border-radius: var(--r3); border: 1px solid var(--line); background: var(--card); box-shadow: var(--sh); }
+.srt-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+.srt-score { font-size: 14.5px; color: var(--ink2); }
+.srt-score b { color: var(--ink); }
+.srt-sp { flex: 1; }
+.srt-btn { padding: 7px 14px; border-radius: 999px; border: 1.5px solid var(--line2); background: var(--paper); color: var(--ink); font-weight: 700; font-size: 14px; cursor: pointer; }
+.srt-btn:hover { border-color: var(--plum2); }
+.srt-pool { display: flex; flex-wrap: wrap; justify-content: center; align-content: center; gap: 8px; min-height: 58px; padding: 14px; border: 1.5px dashed var(--line2); border-radius: var(--r2); background: var(--paper2); }
+.srt-chip { max-width: 100%; border: 1.5px solid var(--line2); background: var(--card); color: var(--ink); border-radius: 999px; padding: 8px 15px; font: 700 14.5px/1.3 var(--fb); cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; transition: border-color .15s, background .15s, box-shadow .15s; text-align: center; }
+.srt-chip:hover { border-color: var(--plum2); }
+.srt-chip.sel { border-color: var(--plum2); box-shadow: 0 0 0 3px color-mix(in srgb, var(--plum2) 25%, transparent); }
+.srt-chip.drag { position: relative; z-index: 30; cursor: grabbing; box-shadow: 0 14px 30px -12px rgba(0, 0, 0, .45); transition: none; }
+.srt-chip.placed { cursor: default; touch-action: auto; }
+.srt-bin[data-k=j] .srt-chip.placed { border-color: color-mix(in srgb, var(--ok) 50%, var(--line)); background: color-mix(in srgb, var(--ok) 12%, var(--card)); }
+.srt-bin[data-k=r] .srt-chip.placed { border-color: color-mix(in srgb, var(--bad) 50%, var(--line)); background: color-mix(in srgb, var(--bad) 12%, var(--card)); }
+.srt-chip.bad { animation: srtShake .35s; }
+@keyframes srtShake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 50% { transform: translateX(6px); } 75% { transform: translateX(-3px); } }
+.srt-bins { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+.srt-bin { border: 2px solid var(--line); border-radius: var(--r2); background: var(--card); min-height: 150px; padding: 12px; transition: border-color .15s, background .15s; }
+.srt-bin[data-k=j] { border-top: 5px solid var(--ok); }
+.srt-bin[data-k=r] { border-top: 5px solid var(--bad); }
+.srt-bin.armed { cursor: pointer; border-style: dashed; }
+.srt-bin.hover, .srt-bin.armed:hover { background: var(--paper2); }
+.srt-bin-h { text-align: center; padding-bottom: 8px; margin-bottom: 10px; border-bottom: 1px solid var(--line); }
+.srt-bin-h b { display: block; font: 800 21px/1.2 var(--fd); }
+.srt-bin[data-k=j] .srt-bin-h b { color: var(--ok); }
+.srt-bin[data-k=r] .srt-bin-h b { color: var(--bad); }
+.srt-bin-h small { display: block; margin-top: 2px; color: var(--mute); font-size: 13.5px; }
+.srt-bin-l { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; }
+.srt-fb { margin-top: 14px; padding: 14px 18px; border-radius: var(--r2); background: var(--paper2); border: 1px solid var(--line); text-align: center; font-size: 15.5px; line-height: 1.5; color: var(--ink2); }
+.srt-fb b { display: block; color: var(--ink); font-size: 16.5px; margin-bottom: 3px; }
+.srt-fb[data-s=ok] { background: color-mix(in srgb, var(--ok) 12%, var(--card)); border-color: color-mix(in srgb, var(--ok) 40%, var(--line)); }
+.srt-fb[data-s=bad] { background: color-mix(in srgb, var(--bad) 12%, var(--card)); border-color: color-mix(in srgb, var(--bad) 40%, var(--line)); }
+.srt-fb[data-s=done] { background: color-mix(in srgb, var(--plum2) 14%, var(--card)); border-color: color-mix(in srgb, var(--plum2) 45%, var(--line)); }
+.gl-bar { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.gl-in { flex: 1; min-width: 0; font: inherit; font-size: 16px; padding: 11px 14px; border-radius: 11px; border: 1px solid var(--line2); background: var(--card); color: var(--ink); }
+.gl-in:focus { outline: none; border-color: var(--plum2); box-shadow: 0 0 0 3px color-mix(in srgb, var(--plum2) 22%, transparent); }
+.gl-cnt { font-size: 14px; font-variant-numeric: tabular-nums; color: var(--mute); white-space: nowrap; }
+.gl-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-bottom: 16px; }
+.gl-chips button { border: 1.5px solid var(--line2); background: var(--card); color: var(--ink2); border-radius: 999px; padding: 6px 14px; font-weight: 700; font-size: 14px; cursor: pointer; }
+.gl-chips button:hover { border-color: var(--c, var(--plum2)); }
+.gl-chips button.on { background: var(--c, var(--ink)); border-color: var(--c, var(--ink)); color: var(--card); }
+.gl-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0; }
+.gl-i { position: relative; display: flex; flex-direction: column; min-width: 0; padding: 30px 16px 14px; border-radius: var(--r2); border: 1px solid var(--line); border-top: 4px solid var(--c); background: var(--card); box-shadow: var(--sh); text-align: center; }
+.gl-i[hidden] { display: none; }
+.gl-tp { position: absolute; top: 9px; left: 0; right: 0; font: 700 11px/1 var(--fd); letter-spacing: .08em; text-transform: uppercase; color: var(--c); }
+.gl-i dt { font: 800 17px/1.25 var(--fd); margin-bottom: 6px; }
+.gl-i dd { margin: 0; display: flex; flex-direction: column; flex: 1; }
+main .gl-i dd p { margin: 0 0 10px; font-size: 15px; line-height: 1.5; color: var(--ink2); text-align: center; text-align-last: center; }
+.gl-i dd a { margin-top: auto; align-self: center; font-weight: 700; font-size: 14px; color: var(--ink); text-decoration: none; }
+.gl-i dd a:hover { text-decoration: underline; }
+.gl-none { grid-column: 1 / -1; text-align: center; color: var(--mute); }
+.gl-back { text-align: center; margin: 26px 0 0; }
+main .gl-back { text-align: center; }
+.gl-back a { font-weight: 700; color: var(--ink); text-decoration: none; }
+@media (max-width: 900px) { .gl-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) {
+  .srt { padding: 12px; }
+  .srt-bar { justify-content: center; gap: 8px; }
+  .srt-score { flex-basis: 100%; text-align: center; }
+  .srt-sp { display: none; }
+  .tfbar { gap: 6px 10px; padding: 8px 0; font-size: 15px; }
+  .tfbar button { padding: 6px 14px; font-size: 14px; }
+  .srt-bins { gap: 8px; }
+  .srt-bin { padding: 8px; min-height: 120px; }
+  .srt-bin-h b { font-size: 17px; }
+  .srt-chip { padding: 7px 11px; font-size: 13.5px; border-radius: 14px; }
+  .srt-bin .srt-chip { padding: 6px 9px; font-size: 12.5px; border-radius: 11px; }
+  .gl-list { grid-template-columns: 1fr; }
+  .gl-bar { flex-direction: column; align-items: stretch; gap: 6px; }
+  .gl-cnt { text-align: center; }
+}
 
 /* ===== Kalkulátor és mintapéldák ===== */
 #kalkulator, #mintapeldak { --cvbg: #fcfbff; --grid: color-mix(in srgb, var(--plum2) 9%, transparent); --grid2: color-mix(in srgb, var(--plum2) 4.5%, transparent); }
@@ -773,6 +849,7 @@ main .eq .w > div { text-align: center !important; text-align-last: center; }   
     <span class="sp"></span>
     <a class="tbtn hide-s" href="#videok">Videos</a>
     <a class="tbtn hide-s" href="#mintapeldak">Worked examples and calculators</a>
+    <a class="tbtn hide-s hide-m" href="#teszt">Test</a>
     <a class="tbtn lang" id="langSw" href="./" hreflang="hu" lang="hu" aria-label="Magyar változat"><span>HU</span><b>EN</b></a>
     <button class="tbtn" id="themeBtn" type="button">Dark theme</button>
   </div>
@@ -792,7 +869,7 @@ main .eq .w > div { text-align: center !important; text-align-last: center; }   
     <div>
       <h1>Stability of <span class="l2">shallow foundations</span></h1>
       <p class="lead">A footing can lose its stability in four ways: it slides on its base, overturns, floats up, or slips together with the surrounding soil. Each of the four has to be verified separately. On this page you can work through them with simulators, animations and quizzes, and see what decides each case.</p>
-      <div class="ctas"><a class="btn" href="#elcsuszas">Start with sliding</a><a class="btn ghost" href="#videok">The five animated videos</a></div>
+      <div class="ctas"><a class="btn" href="#elcsuszas">Start with sliding</a><a class="btn ghost" href="#videok">The five animated videos</a><a class="btn ghost" href="#teszt">Test and glossary</a></div>
       <p class="small muted" style="margin-top:18px">The four buttons in the top bar take you to the start of the chapter of each of the four checks at any time.</p>
     </div>
     <figure class="stage" style="margin:0">
@@ -857,7 +934,7 @@ main .eq .w > div { text-align: center !important; text-align-last: center; }   
         <p>The resistance has to be determined for two states: the <b>drained</b> state in the long term (effective stresses, friction) and, in cohesive soil, the <b>undrained</b> state in the short term (c<sub>u</sub>). The less favourable of the two governs.</p>
       </div>
     </div>
-    <h3>Case 1: drained state – long term</h3>
+    <h3 id="drenezett">Case 1: drained state – long term</h3>
     <div class="cols">
       <div>
         <div class="eq" style="margin-top:0"><div class="f">R<sub>d</sub> = V′<sub>k</sub> · tan δ<sub>k</sub> / γ<sub>R;h</sub></div><div class="w"><div>V′<sub>k</sub> – characteristic value of the vertical force; a variable action only if it is certain to act together with H<sub>d</sub></div><div>δ<sub>k</sub> – interface friction angle between footing and soil, from the critical state φ′<sub>cv;k</sub></div><div>γ<sub>R;h</sub> = 1.1</div></div></div>
@@ -878,7 +955,7 @@ main .eq .w > div { text-align: center !important; text-align-last: center; }   
         <div class="readout"><div class="ro"><span>δ<sub>k</sub></span><b id="mi_delta"></b></div><div class="ro"><span>tan δ<sub>k</sub></span><b id="mi_tg"></b></div><div class="ro"><span>R<sub>d</sub></span><b id="mi_rd"></b></div><div class="ro"><span>Λ = H<sub>d</sub>/R<sub>d</sub></span><b id="mi_lam"></b></div></div>
       </div>
     </div>
-    <h3>Case 2: undrained state – short term</h3>
+    <h3 id="drenezetlen">Case 2: undrained state – short term</h3>
     <div class="cols lw">
       <div>
         <div class="eq" style="margin-top:0"><div class="f">R<sub>d</sub> = A<sub>c</sub> · c<sub>u;k</sub> / γ<sub>R;h</sub></div><div class="w"><div>A<sub>c</sub> – base area in compression (for an eccentric load A′ = B′ · L′)</div><div>c<sub>u;k</sub> – characteristic value of the undrained shear strength at the base</div></div></div>
@@ -889,7 +966,7 @@ main .eq .w > div { text-align: center !important; text-align-last: center; }   
         <p class="small muted">Example: A<sub>c</sub> = 2.0 m²/m, c<sub>u;k</sub> = 60 kPa → A<sub>c</sub>·c<sub>u;k</sub>/1.1 = 109 kN/m; V<sub>d</sub> = 180 kN/m → 0.4·V<sub>d</sub> = 72 kN/m, so R<sub>d</sub> = 72 kN/m – the limit governs.</p>
       </div>
     </div>
-    <h3>Passive resistance – R<sub>p;d</sub></h3>
+    <h3 id="foldellenallas">Passive resistance – R<sub>p;d</sub></h3>
     <div class="cols flow">
       <div>
         <p style="margin-top:0">The full passive earth resistance is mobilised only after a significant displacement, so typically only a part of it, <b>one half to two thirds</b>, may be taken into account, with the partial factor γ<sub>R;e</sub> = 1.4.</p>
@@ -931,7 +1008,7 @@ main .eq .w > div { text-align: center !important; text-align-last: center; }   
         </div>
       </div>
     </div>
-    <h3>If it fails</h3>
+    <h3 id="csuszas-javitas">If it fails</h3>
     <div class="split">
       <div class="box"><h4>Structural options</h4><ul><li>A <b>shear key</b> under the base: it forces the slip surface lower, into the soil, with passive resistance developing in front of it.</li><li><b>More self-weight</b>, a wider base – more soil on the heel: a larger V′<sub>k</sub>.</li><li>A <b>deeper foundation level</b> – larger, more reliable passive resistance.</li><li>A rough base cast in situ instead of a precast one.</li></ul></div>
       <div class="box"><h4>Careful with shear keys</h4><p class="small" style="margin:0">Experience shows that the benefit of a shear key is mixed: in strong soil and with a smooth precast base it helps a lot; with a shallow key, however, once the active pressure on it is also counted, the safety may even get worse (in one worked example from 1.39 to 1.24). Count on the passive resistance down to the bottom of the key only if it is certain to remain.</p></div>
@@ -950,17 +1027,17 @@ main .eq .w > div { text-align: center !important; text-align-last: center; }   
       <div>
         <p>If the load is transferred to the base with a large eccentricity, there is a risk of the footing and the supported structure overturning. This is treated as loss of static equilibrium (EQU) and checked by comparing the destabilising moments with those resisting them:</p>
         <div class="eq"><div class="f">M<sub>dst;d</sub> ≤ M<sub>stb;d</sub></div><div class="w"><div>Both moments are calculated from the design values of the actions.</div><div>Permanent: γ<sub>G;dst</sub> = 1.1; γ<sub>G;stb</sub> = 0.9</div><div>Variable destabilising: γ<sub>Q;dst</sub> = 1.5</div><div>Variable favourable: 0</div></div></div>
-        <h3>About which point do we take moments?</h3>
+        <h3 id="forgaspont">About which point do we take moments?</h3>
         <p>For a footing on <b>sound rock</b>, about the toe (toe line) of the footing. For a footing on <b>soil</b> – since the soil under the toe is pressed in – as a first approximation about a point <b>B/10</b> inside the toe. You can try both in the 3D simulator.</p>
       </div>
       <div>
-        <h3 style="margin-top:0">Limiting the eccentricity</h3>
+        <h3 id="kulpontossag" style="margin-top:0">Limiting the eccentricity</h3>
         <p>The standard requires special precautions if the eccentricity of the load exceeds <b>1/3</b> of the width of a rectangular footing or <b>0.6</b> times the radius of a circular one. The contact pressure then concentrates on one side of the footing, the edge pressure increases considerably, and the effective base area that can be counted on for bearing resistance decreases – half of the base no longer “works”.</p>
         <p>In design approach DA-2* the eccentricity must be determined from the <b>characteristic</b> values of the actions; the partial factors do not change it.</p>
         <p>Earlier Hungarian practice, before EC7, was stricter: the whole base had to “work”, and the eccentricity was limited to <b>B/6</b> – the resultant had to pass through the base within the kern.</p>
       </div>
     </div>
-    <div class="panel k2">
+    <div class="panel k2" id="kulpontossag-abra">
       <div class="ph"><h4>Eccentricity and contact pressure</h4><p>Drag the slider: how do the pressure distribution, the length in compression and the effective width change?</p></div>
       <div class="pb">
         <canvas id="eccCv" width="780" height="360" role="img" aria-label="Contact pressure distribution and the kern as a function of eccentricity"></canvas>
@@ -991,7 +1068,7 @@ main .eq .w > div { text-align: center !important; text-align-last: center; }   
       <div class="fact k2"><div class="n">6.7<small>m</small></div><h4>Wind turbine footing</h4><p>For the circular raft of a wind turbine with radius R = 13.8 m, e = 6.7 m &lt; 0.59·R = 8.1 m – the usual limit for wind turbines: the gap may reach the centre at most.</p></div>
     </div>
     <div class="split">
-      <div class="box"><h4>Short-term or permanent?</h4><p class="small" style="margin:0">It matters whether the overturning action is short-term (e.g. wind load) or permanent (e.g. earth pressure). In a gust the base lifts off temporarily and then settles back; under a permanent eccentric load the footing may gradually tilt. The German guideline for wind turbines therefore allows no gap under quasi-permanent loading, and under extreme loading a gap at most up to the centre.</p></div>
+      <div class="box" id="tartos-teher"><h4>Short-term or permanent?</h4><p class="small" style="margin:0">It matters whether the overturning action is short-term (e.g. wind load) or permanent (e.g. earth pressure). In a gust the base lifts off temporarily and then settles back; under a permanent eccentric load the footing may gradually tilt. The German guideline for wind turbines therefore allows no gap under quasi-permanent loading, and under extreme loading a gap at most up to the centre.</p></div>
       <div class="box"><h4>If it fails</h4><ul><li>a larger base – the lever arm and the self-weight grow, e/B decreases;</li><li>a deeper footing – more soil cover, more self-weight;</li><li>shifting the base under the resultant (eccentric footing).</li></ul></div>
     </div>
     <div class="note"><b>On soil the GEO check also matters.</b> In EC7 terms, overturning as a rigid body (EQU) is rare in geotechnics and governs mainly for footings on rock; on soil a large eccentricity also shows up in the bearing resistance check (with the effective width B′ = B − 2e).</div>
@@ -1016,7 +1093,7 @@ main .eq .w > div { text-align: center !important; text-align-last: center; }   
         <p class="small muted">For the resistance of friction and anchors EN 1997-1 recommends γ<sub>s;t</sub> = γ<sub>a</sub> = 1.4. They may be treated as stabilising permanent actions only if the National Annex allows it.</p>
       </div>
     </div>
-    <h3>The groundwater level is the most sensitive input</h3>
+    <h3 id="talajvizszint">The groundwater level is the most sensitive input</h3>
     <div class="cols">
       <div>
         <p>When buildings and structures are checked against uplift, the groundwater level is treated as a geometrical datum: its design value is either set directly or derived by adding a safety margin to the characteristic value. In the 30×15 m example car park, <b>water 1 m higher means +4500 kN, i.e. +20%</b> uplift force.</p>
@@ -1050,14 +1127,14 @@ main .eq .w > div { text-align: center !important; text-align-last: center; }   
         </div>
       </div>
     </div>
-    <h3>Four countermeasures</h3>
+    <h3 id="feluszas-vedekezes">Four countermeasures</h3>
     <div class="facts">
       <div class="fact k3"><div class="n">a)</div><h4>Extending the base slab</h4><p>Beyond the walls, if there is room: the soil resting on the projection adds load as well. In the example, with a 1 m extension a 0.67 m slab is enough instead of 1.28 m – but the uplift force acts on the projection too.</p></div>
       <div class="fact k3"><div class="n">b)</div><h4>Anchoring</h4><p>With piles, diaphragm wall panels or ground anchors. With a 0.6 m slab about 6300 kN is missing: overall at least 15 GEWI micropiles with a characteristic resistance of 600 kN each – because of the bending of the slab, a denser grid in practice.</p></div>
       <div class="fact k3"><div class="n">c)</div><h4>Lowering the groundwater</h4><p>Around the structure, during rare high water (e.g. the flood wave of a nearby river), or reducing the water pressure under the structure by drainage. Only with a monitored system: the pump may stop, the filter may clog.</p></div>
       <div class="fact k3"><div class="n">d)</div><h4>Temporary flooding</h4><p>Part of the structure – e.g. the lowest level of an underground car park – is filled with water. In the example 2 m of water is about 8300 kN of ballast: with the 0.6 m slab Λ = 0.95.</p></div>
     </div>
-    <h3>Cases</h3>
+    <h3 id="feluszas-esetek">Cases</h3>
     <div class="case k3"><div class="yr">2013</div><div><h4>Kossuth Square, Budapest – flooding the excavation</h4><p>During a Danube flood, the excavation of the four-level underground car park still under construction would not have withstood the increased groundwater pressure, so about 60 000 m³ of water was let into it, to a depth of 8 m; after the flood had passed it was pumped out. The state during construction is often less favourable than the final one.</p></div></div>
     <div class="case k3"><div class="yr">2015</div><div><h4>Oldsmar, Florida – a pool popping up</h4><p>After about 16 days of rain, the rim of a pool rose out of the ground first by 48 cm, then by 99 cm. Australian official guidance warns specifically that an empty pool, especially a fibreglass one, may “pop out” of the ground after a flood.</p></div></div>
     <div class="case k3"><div class="yr">19 cm</div><div><h4>Underground car park, southern China</h4><p>The base slab of the parking basement under a tower block rose by 0.194 m after heavy rain, poor drainage and loose backfill; about 47 columns cracked. Repair: pressure relief holes through the slab, pumping, additional load.</p></div></div>
@@ -1080,7 +1157,7 @@ main .eq .w > div { text-align: center !important; text-align-last: center; }   
         <p>If there is a chance of loss of stability, it must be shown by an analytical or numerical method that the probability of failure of the soil mass containing the loaded footing is acceptably small. Loss of stability is usually not caused by a single footing: <b>the combined load of several footings</b> triggers the movement of a sloping or undermined soil mass.</p>
       </div>
       <div>
-        <h3 style="margin-top:0">Slip surface analysis</h3>
+        <h3 id="csuszolap" style="margin-top:0">Slip surface analysis</h3>
         <p>It is verified by a slope stability calculation: a circular slip surface (in layered soil, other shapes if needed), the method of slices, a search for the most unfavourable slip surface. The load of the footing enters as an action on the slices it stands above. Both the drained (c′, φ′) and the undrained (c<sub>u</sub>) states are checked; the water conditions usually govern.</p>
         <div class="eq"><div class="f">DA-3: γ<sub>G</sub> = 1.0 · γ<sub>Q</sub> = 1.3</div><div class="w"><div>tan φ′<sub>d</sub> = tan φ′<sub>k</sub> / γ<sub>φ</sub>, c′<sub>d</sub> = c′<sub>k</sub> / γ<sub>c</sub></div><div>γ<sub>φ</sub> = γ<sub>c</sub> = 1.35, γ<sub>cu</sub> = 1.5; the M2 values recommended by EN 1997-1 are 1.25 and 1.4.</div></div></div>
       </div>
@@ -1117,10 +1194,10 @@ main .eq .w > div { text-align: center !important; text-align-last: center; }   
       </div>
     </div>
     <div class="split">
-      <div class="box"><h4>Solutions</h4><ul><li>moving the footing further away from the crest;</li><li>founding deeper – below the slip surface;</li><li>flattening or supporting the slope;</li><li>dewatering, sorting out the surface drainage.</li></ul></div>
+      <div class="box" id="altalanos-megoldasok"><h4>Solutions</h4><ul><li>moving the footing further away from the crest;</li><li>founding deeper – below the slip surface;</li><li>flattening or supporting the slope;</li><li>dewatering, sorting out the surface drainage.</li></ul></div>
       <div class="box"><h4>How far is “far”?</h4><p class="small" style="margin:0">Tests show that a slope reduces the bearing resistance up to a distance of about 2–6·B. The US building code requires H/3 (at most 12.2 m) on the crest of a descending slope and H/2 (at most 4.6 m) at the toe of an ascending slope – for stable slopes only. These are indicative values; the verification is the slip surface calculation.</p></div>
     </div>
-    <h3>Cases</h3>
+    <h3 id="altalanos-esetek">Cases</h3>
     <div class="case k4"><div class="yr">2011</div><div><h4>Kulcs – loess bank</h4><p>53 properties were put at risk and at least 14 buildings had to be demolished; experts had warned in advance, but there was no money to strengthen the bank.</p></div></div>
     <div class="case k4"><div class="yr">2008</div><div><h4>Dunaszekcső, loess bluff</h4><p>In February 2008 the roughly 50 m high loess bluff slid and sank by about 10 m, and a shoal formed in the bed of the Danube. Research shows that the movement is driven mainly by changes in the groundwater level – its effect is at least ten times that of the Danube water level.</p></div></div>
     <div class="case k4"><div class="yr">1914</div><div><h4>Balatonkenese – high bluff</h4><p>After a wet period, about 100 000 m³ of loess swept a train into Lake Balaton; the driver stopped in time, and there were no casualties.</p></div></div>
@@ -1154,10 +1231,10 @@ main .eq .w > div { text-align: center !important; text-align-last: center; }   
       </div>
     </div>
     <div class="split">
-      <div class="box"><h4>What does the asterisk in DA-2* mean?</h4><p class="small" style="margin:0">The calculation runs with characteristic values throughout, and the partial factors are applied at the end, to the <b>effects of actions</b> and to the resistance. This is why the eccentricity and the effective base area (B′ = B − 2e) are also calculated from the characteristic actions.</p></div>
+      <div class="box" id="da2-csillag"><h4>What does the asterisk in DA-2* mean?</h4><p class="small" style="margin:0">The calculation runs with characteristic values throughout, and the partial factors are applied at the end, to the <b>effects of actions</b> and to the resistance. This is why the eccentricity and the effective base area (B′ = B − 2e) are also calculated from the characteristic actions.</p></div>
       <div class="box"><h4>The groups of factors</h4><ul><li>A1: γ<sub>G</sub> = 1.35; γ<sub>Q</sub> = 1.5 · A2: γ<sub>G</sub> = 1.0; γ<sub>Q</sub> = 1.3</li><li>M1: all soil parameters unfactored (1.0)</li><li>M2: tan φ′ and c′ divided, for c<sub>u</sub> γ<sub>cu</sub> = 1.5</li><li>R2 (shallow foundation): γ<sub>R;v</sub> = 1.4 bearing, γ<sub>R;h</sub> = 1.1 sliding</li><li>R3: slopes, overall stability: 1.0</li></ul></div>
     </div>
-    <h3>Equilibrium limit states – with their own factors</h3>
+    <h3 id="egyensulyi">Equilibrium limit states – with their own factors</h3>
     <p>Loss of static equilibrium (EQU), uplift (UPL) and hydraulic heave (HYD) are not tied to the design approaches: Annex A of EN 1997-1 gives a separate set of factors for each of the three.</p>
     <div class="tblw"><table class="tbl"><thead><tr><th>Limit state</th><th>γ<sub>G;dst</sub></th><th>γ<sub>G;stb</sub></th><th>γ<sub>Q;dst</sub></th><th>Resistance</th></tr></thead><tbody>
       <tr class="k2"><td><span class="dot"></span>EQU – overturning</td><td>1.1</td><td>0.9</td><td>1.5</td><td>–</td></tr>
@@ -1253,11 +1330,11 @@ main .eq .w > div { text-align: center !important; text-align-last: center; }   
     </tbody></table></div>
     <div class="cols">
       <div>
-        <h3>For shallow foundations</h3>
+        <h3 id="ujec-sikalap">For shallow foundations</h3>
         <ul><li>The bearing resistance formula has moved into the main text, with a new ground inclination factor.</li><li><b>Toppling</b> (loss of static equilibrium, without ground failure) and <b>overturning</b> (ground failure caused by rotation of the footing) are checked separately.</li><li>The eccentricity limit is e ≤ B/3, <b>0.59·r</b> for a circular footing; in the serviceability state no gap should open at the edge of the footing.</li><li>The 0.4 limit for undrained sliding remains; the factors for sliding and bearing resistance do not change numerically (1.1 and 1.4).</li></ul>
       </div>
       <div>
-        <h3>New concepts</h3>
+        <h3 id="ujec-fogalmak">New concepts</h3>
         <ul><li><b>Ground Model</b> → <b>Geotechnical Design Model</b>: a mandatory line of reasoning.</li><li>The <b>Geotechnical Category</b> results from the consequence class (CC) combined with the complexity of the ground conditions (GCC).</li><li>Overall stability moves into <b>Clause 4 of EN 1997-3</b> (slopes, cuttings, embankments); the zone of influence is a new concept.</li><li><b>Representative</b> values instead of characteristic ones.</li></ul>
       </div>
     </div>
@@ -1274,12 +1351,23 @@ main .eq .w > div { text-align: center !important; text-align-last: center; }   
 </section>
 
 
-<!-- ===================== IGAZ / HAMIS ===================== -->
-<section class="chap k0" id="igazhamis">
+<!-- ===================== TESZT ÉS FOGALOMTÁR ===================== -->
+<section class="chap k0" id="teszt">
   <div class="wrap">
-    <div class="chead"><div class="code">?</div><h2>True or false?</h2><p>Forty statements from all four limit states – with an instant explanation.</p></div>
-    <div class="tfbar"><span id="tfscore"></span><button id="tfReset" type="button">Start again</button></div>
-    <div class="tfgrid" id="tfgrid"></div>
+    <div class="chead"><div class="code">?</div><h2>Test and glossary</h2><p>A sorting game, forty true/false statements and a searchable glossary – to revise the four limit states and the design approaches.</p></div>
+    <h3 id="rendezo" class="th"><span class="tk">01 · sorting game</span>Does it improve or worsen stability?</h3>
+    <p>Fourteen changes or situations from the four limit states – each of them appears in one of the chapters or simulators. Drag the cards into the right box, or tap a card and then the box. You get a short explanation after every step.</p>
+    <div id="srt"></div>
+    <h3 id="igazhamis" class="th"><span class="tk">02 · true/false</span>Forty statements</h3>
+    <p>The statements follow the order of the chapters: sliding, overturning, uplift, overall stability, and finally the design approaches and the new Eurocode 7. Answer all of them – your score is shown in the sticky bar.</p>
+    <div class="tfbox">
+      <div class="tfbar"><span id="tfscore"></span><button id="tfReset" type="button">Start again</button></div>
+      <div class="tfgrid" id="tfgrid"></div>
+    </div>
+    <h3 id="fogalomtar" class="th"><span class="tk">03 · glossary</span>Terms from A to Z</h3>
+    <p>The 54 terms of this page in alphabetical order. Search for a word or filter by topic, and use the “Go to the chapter” link to see where the term appears in the material.</p>
+    <div id="gloss"></div>
+    <p class="gl-back"><a href="#top">↑ Back to the top</a></p>
   </div>
 </section>
 <!-- ===================== A SOROZAT TÖBBI RÉSZE ===================== -->
@@ -1438,7 +1526,7 @@ document.addEventListener('DOMContentLoaded', () => { guardAll(document.body); l
 // ugrópontok: a célfejezet címe pontosan a ragadós fejléc + igazolólap alá kerüljön (a magasságuk képernyőnként más)
 (function stickyOffset() {
   const hd = $('.top'), lg = $('.ledger'); if (!hd) return;
-  const set = () => { const h = hd.offsetHeight + (lg ? lg.offsetHeight : 0); document.documentElement.style.scrollPaddingTop = (h + 8) + 'px'; if (lg) lg.style.top = hd.offsetHeight + 'px';
+  const set = () => { const h = hd.offsetHeight + (lg ? lg.offsetHeight : 0); document.documentElement.style.scrollPaddingTop = (h + 8) + 'px'; document.documentElement.style.setProperty('--stk', h + 'px'); if (lg) lg.style.top = hd.offsetHeight + 'px';
     // a fejezet felső térközét átugorjuk: a fejezetcím közvetlenül a sáv alatt jelenik meg
     $$('.chap[id]').forEach((sec) => { const pt = parseFloat(getComputedStyle(sec).paddingTop) || 0; sec.style.scrollMarginTop = -Math.max(0, pt - 12) + 'px'; }); };
   set(); addEventListener('resize', set, { passive: true }); addEventListener('load', set);
@@ -1959,7 +2047,7 @@ window.DATA = {
     { s: 'In the undrained case R<sub>d</sub> may be at most 0.4·V<sub>d</sub>.', t: true, e: 'A gap may open, and water or air may get under the footing.' },
     { s: 'The full passive earth resistance develops at small displacements already.', t: false, e: 'It needs significant compression – this is why only one half to two thirds may be counted.' },
     { s: 'A later utility trench may remove the passive resistance in front of the footing.', t: true, e: 'This is why it is only counted on if it is certain to remain.' },
-    { s: 'Sliding must be checked for both the short-term and the long-term state.', t: true, e: 'For both the undrained (c<sub>u</sub>) and the drained (φ′) state.' },
+    { s: 'On cohesive soil it is enough to verify sliding for the long-term, drained state.', t: false, e: 'It has to be checked for the short-term undrained (c<sub>u</sub>) and the long-term drained (φ′) state – the less favourable of the two governs.' },
     { s: 'A shear key always improves the safety against sliding.', t: false, e: 'With a shallow key, if the active pressure on it is also counted, the safety may even get worse – it helps most in strong soil and with a smooth base.' },
     { s: 'The overturning verification is M<sub>dst;d</sub> ≤ M<sub>stb;d</sub>.', t: true, e: 'Both are calculated from the design values of the actions.' },
     { s: 'In EQU the factor on a stabilising permanent load is 0.9.', t: true, e: 'γ<sub>G;stb</sub> = 0.9, γ<sub>G;dst</sub> = 1.1.' },
@@ -1969,7 +2057,7 @@ window.DATA = {
     { s: 'According to EC7, even if e > B/3 we may build without precautions if the bearing resistance is adequate.', t: false, e: 'If e > B/3 (circle: 0.6·r) special precautions are needed.' },
     { s: 'According to DA-2*, the eccentricity is calculated from the design actions.', t: false, e: 'From the characteristic actions; the factors do not change it.' },
     { s: 'Earlier Hungarian practice required e ≤ B/6.', t: true, e: 'The resultant had to stay within the kern.' },
-    { s: 'Under a permanent overturning action (e.g. earth pressure) lift-off of the base is less favourable than under short-term wind.', t: true, e: 'Under a permanent eccentric load the footing may gradually tilt.' },
+    { s: 'The duration of the overturning action does not matter: permanent earth pressure and a short gust of wind are judged in the same way.', t: false, e: 'In a gust of wind the base lifts off temporarily and then sits back; under a permanent eccentric load the footing may gradually tilt. The guideline for wind turbines does not allow any gap at all under quasi-permanent load.' },
     { s: 'For a circular footing the radius of the kern is r/4.', t: true, e: 'If e ≤ r/4 the whole base is in compression; special precautions are needed only above e > 0.6·r.' },
     { s: 'In UPL the factor on the uplift force is 1.1.', t: false, e: '1.00 – 1.1 is the EQU value.' },
     { s: 'When checking uplift, the parked cars may be counted as a stabilising load.', t: false, e: 'Favourable variable load: γ<sub>Q;stb</sub> = 0.' },
@@ -1977,11 +2065,11 @@ window.DATA = {
     { s: 'In the uplift check, the groundwater level may be treated as a geometrical datum, with a safety margin.', t: true, e: 'The design value is the characteristic level + a margin (the standard also allows factoring the water pressure).' },
     { s: 'When the base slab is extended, no uplift force acts on the projecting part.', t: false, e: 'The uplift force acts on the whole slab – but the soil resting on the projection adds load.' },
     { s: 'Lowering the groundwater is only acceptable with a reliable, monitored system.', t: true, e: 'The pump may stop, the filter may clog – then the full uplift force returns.' },
-    { s: 'As regards uplift, the state during construction is often less favourable than the final state.', t: true, e: 'There is no slab or cover yet; this is why the Kossuth Square excavation was flooded in 2013.' },
+    { s: 'It is enough to verify uplift for the completed structure, because the state during construction is always more favourable.', t: false, e: 'The state during construction is often the less favourable one: there is no slab or cover yet. This is why about 60 000 m³ of water was let into the Kossuth Square excavation in 2013.' },
     { s: 'A 30×15 m box, 6 m deep, under 5 m of water pressure gets an uplift force of about 22 500 kN.', t: true, e: '450 m² · 5 m · 10 kN/m³.' },
     { s: 'Overall stability only has to be checked for pile foundations.', t: false, e: 'For shallow foundations too: near a slope, a pit, a bank or a cavity.' },
     { s: 'Loss of stability is often triggered by the combined load of several footings.', t: true, e: 'It is rarely caused by a single footing.' },
-    { s: 'Overall stability is verified by a slip surface analysis.', t: true, e: 'A slope stability calculation, searching for the critical slip surface.' },
+    { s: 'In a slip surface analysis it is enough to check a single slip surface chosen in advance.', t: false, e: 'The most unfavourable slip surface has to be found – in the 2D figure the colour of the trial circle centres shows the safety on each circle.' },
     { s: 'Even in layered soil the circular slip surface always governs.', t: false, e: 'Along a weak layer, a non-circular slip surface may govern.' },
     { s: 'In DA-3 the factor on a variable load is 1.3.', t: true, e: 'γ<sub>G</sub> = 1.0, γ<sub>Q</sub> = 1.3.' },
     { s: 'The partial factor for friction divides the angle φ′ itself.', t: false, e: 'It divides the value of tan φ′.' },
@@ -1990,7 +2078,7 @@ window.DATA = {
     { s: 'According to the Hungarian National Annex, design approach DA-2* is used for shallow foundations.', t: true, e: 'DA-2* (A1 + M1 + R2) for bearing resistance and sliding; DA-3 for overall stability.' },
     { s: 'In DA-3 the partial factor divides the resistance, and the strength parameters of the ground are unchanged.', t: false, e: 'The other way round: tan φ′ and c′ are divided (M2), and the resistance factor (R3) is 1.0.' },
     { s: 'The EQU, UPL and HYD limit states work with their own set of partial factors.', t: true, e: 'Independently of the design approach (EN 1997-1, Annex A).' },
-    { s: 'For hydraulic heave (HYD) the factor on an unfavourable permanent action is 1.1.', t: false, e: 'HYD: γ<sub>G;dst</sub> = 1.35, γ<sub>G;stb</sub> = 0.90, γ<sub>Q;dst</sub> = 1.50.' },
+    { s: 'In the new Eurocode 7 the 0.4·V<sub>d</sub> limit for undrained sliding is dropped.', t: false, e: 'The limit remains, and the factors for sliding and bearing resistance do not change numerically either (1.1 and 1.4). What is new is that toppling and overturning (rotational ground failure) are checked separately.' },
   ],
 };
 
@@ -3221,6 +3309,224 @@ window.DATA = {
   reg();
   const m = /^#mp-(\d)$/.exec(location.hash || ''); show(m ? +m[1] - 1 : 0, false); if (m) setTimeout(() => { const el = document.getElementById('mp-' + m[1]); if (el) el.scrollIntoView({ block: 'start' }); }, 300);
   window.EXAMPLES = { list: EX, presets: P, show, get current() { return cur; } };
+})();
+
+</script>
+<script>
+/* ===== Teszt és fogalomtár: rendező játék, fogalomtár, ugrás a fogalom helyére ===== */
+(function teszt() {
+  const { $, $$, EN } = window.U;
+  // elem-készítő: h('div', { class: 'x', html: '…' }, gyerek, …)
+  const h = (tag, attrs = {}, ...kids) => { const e = document.createElement(tag); for (const k in attrs) { const v = attrs[k]; if (v == null || v === false) continue; if (k === 'html') e.innerHTML = v; else if (v === true) e.setAttribute(k, ''); else e.setAttribute(k, v); } kids.forEach((c) => { if (c != null) e.append(c); }); return e; };
+
+  /* ---------- rendező játék: javítja vagy rontja az állékonyságot? ---------- */
+  const SRT = [
+    { k: 'j', t: 'A base cast in situ instead of a precast one', e: 'Rough base: δ<sub>k</sub> = φ′<sub>cv;k</sub> instead of ⅔·φ′<sub>cv;k</sub> – in WE2, Λ = 0.66 instead of 1.06 (sliding).' },
+    { k: 'j', t: 'A wider base under the cantilever wall, with more soil on it', e: 'The vertical force grows, and with it the shear resistance R<sub>d</sub> = V′<sub>k</sub> · tan δ<sub>k</sub> / 1.1 (sliding).' },
+    { k: 'r', t: 'A later utility trench in front of the footing', e: 'The passive resistance may be lost: if this cannot be ruled out, R<sub>p;d</sub> = 0 must be used (sliding).' },
+    { k: 'r', t: 'Variable load on the backfill of the wall', e: 'The active earth pressure on the wall increases, and with it H<sub>d</sub>; on the base it is not counted as a favourable action (sliding).' },
+    { k: 'j', t: 'A larger footing under the billboard', e: 'The stabilising lever arm and the self-weight grow, e/B decreases (overturning).' },
+    { k: 'j', t: 'Shifting the base under the resultant', e: 'Eccentric footing: the resultant moves towards the centre of the base, the eccentricity decreases (overturning).' },
+    { k: 'r', t: 'Permanent earth pressure tilts the footing instead of a wind gust', e: 'In a gust of wind the base lifts off temporarily and then sits back; under a permanent eccentric load the footing may gradually tilt (overturning).' },
+    { k: 'j', t: 'Temporary flooding of the lowest car park level', e: 'The water acts as ballast: 2 m of water is about 8300 kN, so with the 0.6 m slab Λ = 0.95 (uplift).' },
+    { k: 'j', t: 'Extending the base slab beyond the walls', e: 'The soil on the projecting edge also holds it down: with a 1 m extension a 0.67 m slab is enough instead of 1.28 m (uplift).' },
+    { k: 'r', t: 'Rising groundwater around the underground car park', e: 'For the 30×15 m car park, water 1 m higher means +4500 kN, i.e. +20 % uplift force (uplift).' },
+    { k: 'r', t: 'The groundwater lowering pump stops', e: 'The full uplift force returns – which is why lowering the water is acceptable only with a monitored system (uplift).' },
+    { k: 'j', t: 'The house is moved further from the crest of the slope', e: 'The load of the house moves away from above the critical slip surface; the effect of a slope is felt up to about 2–6·B (overall stability).' },
+    { k: 'r', t: 'Prolonged rain soaks the slope', e: 'The pore water pressure (r<sub>u</sub>) rises and the friction on the slip surface drops – water conditions usually govern (overall stability).' },
+    { k: 'r', t: 'Unsupported cut at the toe of the slope', e: 'The support at the toe of the slope is lost – in Hong Kong in 1972 the hillside slid after a 13 m deep cut (overall stability).' },
+  ];
+  function initSorter() {
+    const host = $('#srt'); if (!host) return;
+    const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+    const score = h('span', { class: 'srt-score' });
+    const bSol = h('button', { type: 'button', class: 'srt-btn' }, 'Solution'), bRe = h('button', { type: 'button', class: 'srt-btn' }, 'Start again');
+    const pool = h('div', { class: 'srt-pool', 'aria-label': 'Changes waiting to be sorted' });
+    const mkBin = (k, t, sub) => h('div', { class: 'srt-bin', role: 'button', tabindex: '0', 'data-k': k }, h('div', { class: 'srt-bin-h', html: `<b>${t}</b><small>${sub}</small>` }), h('div', { class: 'srt-bin-l' }));
+    const binJ = mkBin('j', 'Improves', 'safety increases, Λ decreases'), binR = mkBin('r', 'Worsens', 'the utilisation Λ increases');
+    const fb = h('div', { class: 'srt-fb', 'aria-live': 'polite' });
+    host.classList.add('srt');
+    host.append(h('div', { class: 'srt-bar' }, score, h('span', { class: 'srt-sp' }), bSol, bRe), pool, h('div', { class: 'srt-bins' }, binJ, binR), fb);
+    const bins = [binJ, binR];
+    let st, sel = null;
+    const upd = () => { score.innerHTML = `Sorted: <b>${st.done}/${SRT.length}</b> · right first time: <b>${st.first}</b>`; };
+    const select = (i) => { sel = i; $$('.srt-chip', pool).forEach((c) => c.classList.toggle('sel', +c.dataset.i === i)); bins.forEach((b) => b.classList.toggle('armed', i !== null)); };
+    const binAt = (x, y) => bins.find((b) => { const r = b.getBoundingClientRect(); return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom; }) || null;
+    const place = (i, k, quiet) => {
+      const it = SRT[i], c = $(`.srt-chip[data-i="${i}"]`, host); if (!c || c.classList.contains('placed')) return;
+      if (it.k === k) {
+        if (!st.tried.has(i) && !quiet) st.first++;
+        st.done++; c.classList.remove('sel'); c.classList.add('placed');
+        $('.srt-bin-l', k === 'j' ? binJ : binR).append(c);
+        if (!quiet) { fb.dataset.s = 'ok'; fb.innerHTML = `<b>✓ ${it.t}</b>${it.e}`; }
+      } else {
+        st.tried.add(i); c.classList.remove('bad'); void c.offsetWidth; c.classList.add('bad');
+        fb.dataset.s = 'bad'; fb.innerHTML = `<b>✗ Not quite – ${it.t}</b>${it.e}`;
+      }
+      select(null); upd();
+      if (st.done === SRT.length && !quiet) { fb.dataset.s = 'done'; fb.innerHTML = `<b>Done!</b>You have sorted all ${SRT.length} changes, ${st.first} of them right first time.`; }
+    };
+    const chip = (i) => {
+      const c = h('button', { type: 'button', class: 'srt-chip', 'data-i': i, html: SRT[i].t });
+      let drag = null;
+      c.addEventListener('pointerdown', (e) => { if (c.classList.contains('placed')) return; drag = { x: e.clientX, y: e.clientY, on: false }; try { c.setPointerCapture(e.pointerId); } catch (x) { /* */ } });
+      c.addEventListener('pointermove', (e) => {
+        if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+        if (!drag.on && Math.hypot(dx, dy) > 6) { drag.on = true; c.classList.add('drag'); select(null); }
+        if (drag.on) { c.style.transform = `translate(${dx}px, ${dy}px)`; const b = binAt(e.clientX, e.clientY); bins.forEach((x) => x.classList.toggle('hover', x === b)); }
+      });
+      c.addEventListener('pointerup', (e) => {
+        if (!drag) return; const was = drag.on; drag = null; c.classList.remove('drag'); c.style.transform = ''; bins.forEach((x) => x.classList.remove('hover'));
+        if (c.classList.contains('placed')) return;
+        if (was) { const b = binAt(e.clientX, e.clientY); if (b) place(i, b.dataset.k); } else select(sel === i ? null : i);
+      });
+      c.addEventListener('pointercancel', () => { drag = null; c.classList.remove('drag'); c.style.transform = ''; });
+      c.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (!c.classList.contains('placed')) select(sel === i ? null : i); } });
+      return c;
+    };
+    bins.forEach((b) => {
+      const go = () => { if (sel !== null) place(sel, b.dataset.k); };
+      b.addEventListener('click', go);
+      b.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+    });
+    const reset = () => {
+      st = { first: 0, done: 0, tried: new Set() }; sel = null;
+      pool.innerHTML = ''; bins.forEach((b) => { $('.srt-bin-l', b).innerHTML = ''; b.classList.remove('armed'); });
+      shuffle(SRT.map((x, i) => i)).forEach((i) => pool.append(chip(i)));
+      fb.dataset.s = ''; fb.innerHTML = '<b>Get started!</b>Drag the cards into the right box – or tap a card and then the box.';
+      upd();
+    };
+    bRe.addEventListener('click', reset);
+    bSol.addEventListener('click', () => { SRT.forEach((it, i) => place(i, it.k, true)); fb.dataset.s = 'done'; fb.innerHTML = '<b>Solution</b>Every change is in its place. Press Start again to have another go.'; });
+    reset();
+  }
+
+  /* ---------- fogalomtár ---------- */
+  const TOPICS = [
+    { k: 'a', t: 'Basics', c: 'plum2' },
+    { k: '1', t: 'Sliding', c: 'c1' },
+    { k: '2', t: 'Overturning', c: 'c2' },
+    { k: '3', t: 'Uplift', c: 'c3' },
+    { k: '4', t: 'Overall stability', c: 'c4' },
+    { k: '5', t: 'Design approaches, new EC7', c: 'c5' },
+  ];
+  const GL = [
+    // alapok
+    { k: 'a', t: 'Stability verification', go: 'attekintes', d: 'Verifying that the footing, with adequate safety, does not slide, overturn or float up, and does not slip together with the surrounding soil either – each of the four has to be verified separately.' },
+    { k: 'a', t: 'Design value of the effect of actions – E<sub>d</sub>', go: 'attekintes', d: 'The value of the force or moment causing failure, calculated with the partial factors. The general form of the check is E<sub>d</sub> ≤ R<sub>d</sub>.' },
+    { k: 'a', t: 'Design value of resistance – R<sub>d</sub>', go: 'attekintes', d: 'The design value of the force or moment resisting failure: e.g. the shear under the base, the stabilising self-weight or the shear strength that can be mobilised on the slip surface.' },
+    { k: 'a', t: 'Utilisation – Λ', go: 'attekintes', d: 'The ratio of the design values of the action and the resistance: Λ = E<sub>d</sub> / R<sub>d</sub>. If Λ ≤ 1.0, the footing satisfies the given limit state.' },
+    { k: 'a', t: 'Characteristic value', go: 'da2-csillag', d: 'A cautiously estimated value of an action or a soil parameter (index k). In design approach DA-2* the whole calculation runs with it, so the eccentricity is also determined from it.' },
+    { k: 'a', t: 'Partial factor', go: 'modszerek', d: 'The multiplier or divisor (γ) that turns a characteristic value into a design value. EC7 gives separate sets for actions (A), soil parameters (M) and resistances (R).' },
+    // elcsúszás
+    { k: '1', t: 'Sliding', go: 'elcsuszas', d: 'GEO limit state: the horizontal force moves the footing along its base. Verification: H<sub>d</sub> ≤ R<sub>d</sub> + R<sub>p;d</sub>, with design approach DA-2* and γ<sub>R;h</sub> = 1.1.' },
+    { k: '1', t: 'Inclined load', go: 'elcsuszas', d: 'A load not perpendicular to the base, whose horizontal component may make the footing slide: earth pressure on retaining walls and abutments, the horizontal reaction at the base of frames, wind load.' },
+    { k: '1', t: 'Active earth pressure', go: 'sim-csuszas', d: 'The pressure of the backfill on a retaining structure that can move slightly; calculated with K<sub>a</sub> = tan²(45° − φ′<sub>k</sub>/2). For sliding it is part of H<sub>d</sub>.' },
+    { k: '1', t: 'Interface friction angle – δ<sub>k</sub>', go: 'drenezett', d: 'The friction angle between the footing and the soil, from φ′<sub>cv;k</sub>: δ<sub>k</sub> = φ′<sub>cv;k</sub> for a base cast in situ, ⅔·φ′<sub>cv;k</sub> for a smooth precast base.' },
+    { k: '1', t: 'Critical state angle of shearing resistance – φ′<sub>cv;k</sub>', go: 'drenezett', d: 'The angle of shearing resistance mobilised after a large shear displacement, beyond the peak. It is used for sliding, because large displacements are typical there.' },
+    { k: '1', t: 'Precast footing', go: 'drenezett', d: 'A smooth base: the grains do not interlock, so only δ<sub>k</sub> = ⅔·φ′<sub>cv;k</sub> may be assumed. In WE2 this gives Λ = 1.06 instead of 0.66.' },
+    { k: '1', t: 'Effective cohesion – c′', go: 'drenezett', d: 'In drained sliding it is usually ignored: the adhesion between a cohesive soil and the footing depends strongly on the water content and the consistency.' },
+    { k: '1', t: 'Drained state', go: 'drenezett', d: 'The long-term state in which the excess pore water pressure has dissipated: effective stresses and friction are used, R<sub>d</sub> = V′<sub>k</sub> · tan δ<sub>k</sub> / γ<sub>R;h</sub>.' },
+    { k: '1', t: 'Undrained state', go: 'drenezetlen', d: 'The short-term state of a cohesive soil, when the pore water cannot drain away yet: R<sub>d</sub> = A<sub>c</sub> · c<sub>u;k</sub> / γ<sub>R;h</sub>, from the undrained shear strength.' },
+    { k: '1', t: 'The 0.4·V<sub>d</sub> limit', go: 'drenezetlen', d: 'For undrained sliding the shear resistance may be at most 40 % of the vertical design force, because water or air may get between the footing and the soil. It remains in the new EC7.' },
+    { k: '1', t: 'Passive earth resistance – R<sub>p;d</sub>', go: 'foldellenallas', d: 'The resistance of the soil in front of the footing. It is fully mobilised only after considerable displacement, so usually only a half to two thirds is used, with γ<sub>R;e</sub> = 1.4; if it may be lost, 0.' },
+    { k: '1', t: 'Shear key', go: 'csuszas-javitas', d: 'A rib projecting below the base that forces the slip surface lower, into the soil. It helps a lot in strong soil and with a smooth base; with a shallow key the safety may even get worse.' },
+    // felborulás
+    { k: '2', t: 'Overturning', go: 'felborulas', d: 'EQU limit state: the structure tips over as a rigid body. Verification: M<sub>dst;d</sub> ≤ M<sub>stb;d</sub>; on soil a large eccentricity also shows up in the bearing resistance check.' },
+    { k: '2', t: 'Overturning moment – M<sub>dst;d</sub>', go: 'felborulas', d: 'The moment of the destabilising actions about the pivot point, as a design value: γ<sub>G;dst</sub> = 1.1 for permanent and γ<sub>Q;dst</sub> = 1.5 for variable actions.' },
+    { k: '2', t: 'Stabilising moment – M<sub>stb;d</sub>', go: 'felborulas', d: 'The moment resisting tilting, from the self-weight and the soil cover, reduced with γ<sub>G;stb</sub> = 0.9. A favourable variable load may not be included.' },
+    { k: '2', t: 'Pivot point', go: 'forgaspont', d: 'The point about which the moments are taken: on hard rock the corner point; on soil – because the soil under the corner is pressed in – as a first approximation the point at B/10 from the corner.' },
+    { k: '2', t: 'Eccentricity – e', go: 'kulpontossag', d: 'The distance from the centre of the base to the point where the vertical resultant passes through it. In DA-2* it is calculated from the characteristic actions; the partial factors do not change it.' },
+    { k: '2', t: 'Kern', go: 'kulpontossag', d: 'The central part of the base: if the resultant passes within it, the whole base is in compression – e ≤ B/6 for a rectangle, e ≤ r/4 for a circular footing. Earlier Hungarian practice required this.' },
+    { k: '2', t: 'The B/3 limit', go: 'kulpontossag', d: 'If the eccentricity exceeds one third of the width for a rectangular footing, or 0.6 times the radius for a circular one, EC7 requires special precautions. At e = B/3 the length in compression is B/2.' },
+    { k: '2', t: 'Effective width – B′', go: 'kulpontossag-abra', d: 'The width that can be counted on for bearing resistance under an eccentric load: B′ = B − 2e. The resultant acts at the centre of the effective foundation area.' },
+    { k: '2', t: 'Edge pressure', go: 'kulpontossag-abra', d: 'The largest contact pressure, at the edge on the side of the eccentricity. At e = B/3 it is four times the average contact pressure, and half of the base has already lifted off.' },
+    // felúszás
+    { k: '3', t: 'Uplift', go: 'feluszas', d: 'UPL limit state: a light structure with a large volume (tank, underpass, underground car park) is lifted by the buoyancy of the water. Verification: V<sub>dst;d</sub> ≤ G<sub>stb;d</sub> + R<sub>d</sub>.' },
+    { k: '3', t: 'Uplift force – V<sub>dst;d</sub>', go: 'feluszas', d: 'The resultant of the water pressure on the base slab: γ<sub>G;dst</sub> · γ<sub>w</sub> · h<sub>w</sub> · A<sub>k</sub>, where h<sub>w</sub> is the height of the groundwater level above the underside of the base slab and γ<sub>G;dst</sub> = 1.00.' },
+    { k: '3', t: 'Global safety against uplift', go: 'feluszas', d: 'Without friction and anchors usually only γ<sub>G;dst</sub> / γ<sub>G;stb</sub> = 1.0 / 0.9 = 1.11 – which is why water levels must be chosen cautiously.' },
+    { k: '3', t: 'Design groundwater level', go: 'talajvizszint', d: 'For uplift it is a geometrical datum: the characteristic level increased by a safety margin. For the 30×15 m example car park, water 1 m higher means +4500 kN, i.e. +20 % uplift force.' },
+    { k: '3', t: 'MÁSZ – design flood level', go: 'talajvizszint', d: 'The level derived from the discharge of the ice-free flood with a probability of 1 %; in Budapest 104.24 mBf at Vigadó tér (metres above the Baltic Sea). The groundwater along the bank follows a long-lasting flood.' },
+    { k: '3', t: 'Side wall friction', go: 'sim-feluszas', d: 'Friction mobilised on the walls by the earth pressure, acting against uplift: σ′<sub>h</sub> = K<sub>0</sub> · σ′<sub>v</sub>, δ = ⅔·φ′, R<sub>d</sub> = T<sub>k</sub> / 1.4. In the car park example Λ = 1.19 with it and 1.39 without it.' },
+    { k: '3', t: 'Extending the base slab', go: 'feluszas-vedekezes', d: 'Extending the base slab beyond the side walls: the soil sitting on the projecting edge also holds it down. In the example a 1 m extension means a 0.67 m slab is enough instead of 1.28 m.' },
+    { k: '3', t: 'Anchoring', go: 'feluszas-vedekezes', d: 'Tying down the buoyant slab with piles, diaphragm wall panels, ground anchors or micropiles. The partial factor on the anchor resistance is γ<sub>a</sub> = 1.4.' },
+    { k: '3', t: 'Lowering the groundwater', go: 'feluszas-vedekezes', d: 'Reducing the water pressure around the structure or beneath it, by drainage. Acceptable only with a monitored system: the pump may stop, the filter may clog.' },
+    { k: '3', t: 'Temporary flooding', go: 'feluszas-vedekezes', d: 'Filling part of the structure – e.g. the lowest level of an underground car park – with water as ballast. In the example 2 m of water is about 8300 kN: with the 0.6 m slab Λ = 0.95.' },
+    // általános állékonyság
+    { k: '4', t: 'Overall stability', go: 'altalanos', d: 'The check against the footing sliding together with the surrounding soil mass (GEO, DA-3): needed near a slope, excavation, retaining wall, shore, undermined area or underground structure.' },
+    { k: '4', t: 'Slip surface', go: 'csuszolap', d: 'The surface along which the sliding soil mass moves. The check uses a circular slip surface or, in layered soil, another shape if needed.' },
+    { k: '4', t: 'Method of slices', go: 'csuszolap', d: 'A calculation that divides the sliding mass into vertical slices. The load of the footing enters as an action on the slices it stands above.' },
+    { k: '4', t: 'Simplified Bishop method', go: 'sim-altalanos-2d', d: 'A method of slices for a circular slip surface: it takes the forces between the slices as horizontal and gives the safety from moment equilibrium, by iteration. Both the 2D and the 3D simulator use it.' },
+    { k: '4', t: 'Critical slip surface', go: 'sim-altalanos-2d', d: 'The slip surface with the lowest safety, found with a series of trial circles, by a grid search. In the figure the colour of the centres shows the safety of each trial circle.' },
+    { k: '4', t: 'Pore pressure ratio – r<sub>u</sub>', go: 'sim-altalanos-2d', d: 'The ratio of the pore water pressure to the pressure of the soil column above – a measure of how wet the slope is. As it grows, the friction on the slip surface decreases.' },
+    { k: '4', t: 'Strength factor – γ<sub>φ</sub>, γ<sub>c</sub>', go: 'csuszolap', d: 'The factors of set M2: tan φ′<sub>d</sub> = tan φ′<sub>k</sub> / γ<sub>φ</sub>, c′<sub>d</sub> = c′<sub>k</sub> / γ<sub>c</sub>. In Hungarian practice 1.35 (1.5 for c<sub>u</sub>); EN 1997-1 recommends 1.25 (1.4 for c<sub>u</sub>).' },
+    { k: '4', t: 'Safety on the critical circle – F<sub>d</sub>', go: 'sim-altalanos-2d', d: 'The safety on the most unfavourable slip surface, calculated with reduced strength; the utilisation is Λ = 1/F<sub>d</sub>. If F<sub>d</sub> < 1, the sliding mass moves together with the footing.' },
+    // módszerek, új EC7
+    { k: '5', t: 'Design approach – DA', go: 'modszerek', d: 'A combination of the factor sets for actions (A), materials (M) and resistances (R): DA-1, DA-2, DA-3. Which of them is used is chosen by the National Annex.' },
+    { k: '5', t: 'DA-2*', go: 'da2-csillag', d: 'A1 + M1 + R2: bearing resistance and sliding of shallow foundations. The asterisk means that the calculation runs with characteristic values and the factors are applied at the end, to the effects of actions.' },
+    { k: '5', t: 'DA-3', go: 'modszerek', d: 'A1 / A2 + M2 + R3: slopes and overall stability. The load of the footing enters with A2 (γ<sub>G</sub> = 1.0, γ<sub>Q</sub> = 1.3), the shear strength is reduced, R3 = 1.0.' },
+    { k: '5', t: 'EQU', go: 'egyensulyi', d: 'Loss of static equilibrium, e.g. overturning as a rigid body. Its own set of factors: γ<sub>G;dst</sub> = 1.1, γ<sub>G;stb</sub> = 0.9, γ<sub>Q;dst</sub> = 1.5.' },
+    { k: '5', t: 'HYD', go: 'egyensulyi', d: 'Hydraulic heave: water flowing upwards breaks up the soil. Like EQU and UPL, it has its own factors: γ<sub>G;dst</sub> = 1.35, γ<sub>G;stb</sub> = 0.90.' },
+    { k: '5', t: 'Favourable variable action', go: 'egyensulyi', d: 'A load that is present only at times but stabilises, e.g. the cars parked in a car park. For EQU, UPL and HYD its factor is 0: it is not counted on the stabilising side.' },
+    { k: '5', t: 'Verification case – VC1–VC4', go: 'ujec', d: 'In the new Eurocode 7 they replace the design approaches: VC2 covers equilibrium and uplift, VC3 slopes and overall stability, VC1 and VC4 the verification with resistance factors.' },
+    { k: '5', t: 'MFA and RFA', go: 'ujec', d: 'The material factor approach (MFA) reduces tan φ′ and c′, the resistance factor approach (RFA) divides the resistance by γ<sub>R</sub>: about 1.4 for bearing resistance, 1.1 for sliding.' },
+    { k: '5', t: 'Rotational failure (new EC7)', go: 'ujec-sikalap', d: 'In the new EC7, ground failure caused by rotation of the footing (called overturning there), checked separately from toppling (loss of static equilibrium without ground failure). The eccentricity limit is e ≤ B/3, 0.59·r for a circular footing.' },
+  ];
+  function initGloss() {
+    const box = $('#gloss'); if (!box) return;
+    const norm = (x) => x.replace(/<[^>]+>/g, '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+    const top = (k) => TOPICS.find((x) => x.k === k);
+    const bar = h('div', { class: 'gl-bar' });
+    const inp = h('input', { class: 'gl-in', type: 'search', placeholder: 'Search the terms… (e.g. eccentricity, uplift force, Bishop)', 'aria-label': 'Search the glossary' });
+    const cnt = h('span', { class: 'gl-cnt' });
+    bar.append(inp, cnt);
+    const chips = h('div', { class: 'gl-chips', role: 'group', 'aria-label': 'Filter by topic' });
+    const dl = h('dl', { class: 'gl-list' });
+    let topic = 'all';
+    const chip = (k, t, col) => { const b = h('button', { type: 'button', class: k === topic ? 'on' : null, style: col ? `--c:var(--${col})` : null }, t); b.addEventListener('click', () => { topic = k; $$('button', chips).forEach((x) => x.classList.toggle('on', x === b)); render(); }); chips.append(b); };
+    chip('all', 'All'); TOPICS.forEach((x) => chip(x.k, x.t, x.c));
+    // angolul a névelő (the) nem számít a sorrendben
+    const items = GL.map((g, i) => ({ g, i, key: norm(g.t).replace(/^the\s+/, '') })).sort((a, b) => a.key.localeCompare(b.key, EN ? 'en' : 'hu')).map(({ g }) => {
+      const tp = top(g.k);
+      const d = h('div', { class: 'gl-i', style: `--c:var(--${tp.c})` },
+        h('span', { class: 'gl-tp' }, tp.t), h('dt', { html: g.t }),
+        h('dd', {}, h('p', { html: g.d }), h('a', { href: '#' + g.go }, 'Go to the chapter →')));
+      return { d, k: g.k, s: norm(g.t + ' ' + g.d) };
+    });
+    const none = h('p', { class: 'gl-none', hidden: true }, 'No match – try a shorter part of the word.');
+    items.forEach((x) => dl.append(x.d)); dl.append(none);
+    const render = () => {
+      const q = norm(inp.value.trim()); let n = 0;
+      items.forEach((x) => { const on = (topic === 'all' || x.k === topic) && (!q || x.s.includes(q)); if (x.d.hidden === on) x.d.hidden = !on; if (on) n++; });
+      const txt = `${n} / ${GL.length} terms`; if (cnt.textContent !== txt) cnt.textContent = txt;
+      if (none.hidden !== !!n) none.hidden = !!n;
+    };
+    inp.addEventListener('input', render);
+    render();
+    box.append(bar, chips, dl);
+  }
+
+  /* ---------- ugrás a fogalom helyére: azonnal, majd 3,3 s-ig utánaigazít (a később felépülő tartalom elmozdíthatja a célt) ---------- */
+  let jumpStop = null;
+  function jumpTo(id) {
+    if (jumpStop) jumpStop();
+    const el = id === 'top' ? null : document.getElementById(id); if (id !== 'top' && !el) return false;
+    const go = () => { if (el) el.scrollIntoView({ block: 'start', behavior: 'instant' }); else scrollTo({ top: 0, behavior: 'instant' }); };
+    const tms = [], EVS = ['wheel', 'touchstart', 'keydown', 'mousedown'];
+    const stop = () => { tms.forEach(clearTimeout); EVS.forEach((e) => removeEventListener(e, stop, true)); if (jumpStop === stop) jumpStop = null; };
+    jumpStop = stop; go();
+    [250, 700, 1400, 2200, 3300].forEach((ms) => tms.push(setTimeout(go, ms))); tms.push(setTimeout(stop, 3400));
+    setTimeout(() => EVS.forEach((e) => addEventListener(e, stop, { capture: true, passive: true })), 0);
+    try { history.replaceState(null, '', id === 'top' ? location.pathname + location.search : '#' + id); } catch (e) { }
+    return true;
+  }
+  window.U.jumpTo = jumpTo;
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest && e.target.closest('#gloss a[href^="#"], .gl-back a[href^="#"]'); if (!a || e.button || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    if (jumpTo(a.getAttribute('href').slice(1))) e.preventDefault();
+  });
+
+  addEventListener('DOMContentLoaded', () => { initSorter(); initGloss(); });
 })();
 
 </script>

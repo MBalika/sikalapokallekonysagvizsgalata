@@ -1,0 +1,163 @@
+6fff024	<a href="#top">↑ Back to the top</a>
+64af9bc	The 54 terms of this page in alphabetical order. Search for a word or filter by topic, and use the “Go to the chapter” link to see where the term appears in the material.
+e123fc8	<span class="tk">03 · glossary</span>Terms from A to Z
+73ab662	The statements follow the order of the chapters: sliding, overturning, uplift, overall stability, and finally the design approaches and the new Eurocode 7. Answer all of them – your score is shown in the sticky bar.
+847059f	<span class="tk">02 · true/false</span>Forty statements
+ee635e2	Fourteen changes or situations from the four limit states – each of them appears in one of the chapters or simulators. Drag the cards into the right box, or tap a card and then the box. You get a short explanation after every step.
+a8ed796	<span class="tk">01 · sorting game</span>Does it improve or worsen stability?
+13860b5	A sorting game, forty true/false statements and a searchable glossary – to revise the four limit states and the design approaches.
+f0e99fc	Test and glossary
+428fb63	<a class="btn" href="#elcsuszas">Start with sliding</a><a class="btn ghost" href="#videok">The five animated videos</a><a class="btn ghost" href="#teszt">Test and glossary</a>
+b11706e	Test
+204443d	The limit remains, and the factors for sliding and bearing resistance do not change numerically either (1.1 and 1.4). What is new is that toppling and overturning (rotational ground failure) are checked separately.
+99730e3	In the new Eurocode 7 the 0.4·V<sub>d</sub> limit for undrained sliding is dropped.
+11ee4c0	The most unfavourable slip surface has to be found – in the 2D figure the colour of the trial circle centres shows the safety on each circle.
+237693d	In a slip surface analysis it is enough to check a single slip surface chosen in advance.
+673a762	The state during construction is often the less favourable one: there is no slab or cover yet. This is why about 60 000 m³ of water was let into the Kossuth Square excavation in 2013.
+7c121c0	It is enough to verify uplift for the completed structure, because the state during construction is always more favourable.
+11ba794	In a gust of wind the base lifts off temporarily and then sits back; under a permanent eccentric load the footing may gradually tilt. The guideline for wind turbines does not allow any gap at all under quasi-permanent load.
+a5c02a4	The duration of the overturning action does not matter: permanent earth pressure and a short gust of wind are judged in the same way.
+1476dbb	It has to be checked for the short-term undrained (c<sub>u</sub>) and the long-term drained (φ′) state – the less favourable of the two governs.
+b2af6d4	On cohesive soil it is enough to verify sliding for the long-term, drained state.
+14219de	No match – try a shorter part of the word.
+cf9fd72	Go to the chapter →
+5e17749	Filter by topic
+221e52f	Search the glossary
+de5ea57	Search the terms… (e.g. eccentricity, uplift force, Bishop)
+1008741	In the new EC7, ground failure caused by rotation of the footing (called overturning there), checked separately from toppling (loss of static equilibrium without ground failure). The eccentricity limit is e ≤ B/3, 0.59·r for a circular footing.
+d430c9f	Rotational failure (new EC7)
+0a48483	The material factor approach (MFA) reduces tan φ′ and c′, the resistance factor approach (RFA) divides the resistance by γ<sub>R</sub>: about 1.4 for bearing resistance, 1.1 for sliding.
+42a425f	MFA and RFA
+a8a0c76	In the new Eurocode 7 they replace the design approaches: VC2 covers equilibrium and uplift, VC3 slopes and overall stability, VC1 and VC4 the verification with resistance factors.
+3cc6c96	Verification case – VC1–VC4
+f338f48	A load that is present only at times but stabilises, e.g. the cars parked in a car park. For EQU, UPL and HYD its factor is 0: it is not counted on the stabilising side.
+2e1f6d0	Favourable variable action
+2a7b1af	Hydraulic heave: water flowing upwards breaks up the soil. Like EQU and UPL, it has its own factors: γ<sub>G;dst</sub> = 1.35, γ<sub>G;stb</sub> = 0.90.
+9959fe0	Loss of static equilibrium, e.g. overturning as a rigid body. Its own set of factors: γ<sub>G;dst</sub> = 1.1, γ<sub>G;stb</sub> = 0.9, γ<sub>Q;dst</sub> = 1.5.
+5fade79	A1 / A2 + M2 + R3: slopes and overall stability. The load of the footing enters with A2 (γ<sub>G</sub> = 1.0, γ<sub>Q</sub> = 1.3), the shear strength is reduced, R3 = 1.0.
+e2299df	A1 + M1 + R2: bearing resistance and sliding of shallow foundations. The asterisk means that the calculation runs with characteristic values and the factors are applied at the end, to the effects of actions.
+5a72c8a	A combination of the factor sets for actions (A), materials (M) and resistances (R): DA-1, DA-2, DA-3. Which of them is used is chosen by the National Annex.
+37b62e8	Design approach – DA
+d464419	The safety on the most unfavourable slip surface, calculated with reduced strength; the utilisation is Λ = 1/F<sub>d</sub>. If F<sub>d</sub> < 1, the sliding mass moves together with the footing.
+bf6dd17	Safety on the critical circle – F<sub>d</sub>
+d1ffaa7	The factors of set M2: tan φ′<sub>d</sub> = tan φ′<sub>k</sub> / γ<sub>φ</sub>, c′<sub>d</sub> = c′<sub>k</sub> / γ<sub>c</sub>. In Hungarian practice 1.35 (1.5 for c<sub>u</sub>); EN 1997-1 recommends 1.25 (1.4 for c<sub>u</sub>).
+91ca462	Strength factor – γ<sub>φ</sub>, γ<sub>c</sub>
+4539889	The ratio of the pore water pressure to the pressure of the soil column above – a measure of how wet the slope is. As it grows, the friction on the slip surface decreases.
+eec7df1	Pore pressure ratio – r<sub>u</sub>
+e72795c	The slip surface with the lowest safety, found with a series of trial circles, by a grid search. In the figure the colour of the centres shows the safety of each trial circle.
+655fdc6	Critical slip surface
+226f88e	A method of slices for a circular slip surface: it takes the forces between the slices as horizontal and gives the safety from moment equilibrium, by iteration. Both the 2D and the 3D simulator use it.
+e49ffb9	A calculation that divides the sliding mass into vertical slices. The load of the footing enters as an action on the slices it stands above.
+c68b500	Method of slices
+a6f8aa1	The surface along which the sliding soil mass moves. The check uses a circular slip surface or, in layered soil, another shape if needed.
+003df33	Slip surface
+34cf942	The check against the footing sliding together with the surrounding soil mass (GEO, DA-3): needed near a slope, excavation, retaining wall, shore, undermined area or underground structure.
+742a9d8	Filling part of the structure – e.g. the lowest level of an underground car park – with water as ballast. In the example 2 m of water is about 8300 kN: with the 0.6 m slab Λ = 0.95.
+40bea96	Reducing the water pressure around the structure or beneath it, by drainage. Acceptable only with a monitored system: the pump may stop, the filter may clog.
+766c148	Lowering the groundwater
+1adf171	Tying down the buoyant slab with piles, diaphragm wall panels, ground anchors or micropiles. The partial factor on the anchor resistance is γ<sub>a</sub> = 1.4.
+54b724b	Extending the base slab beyond the side walls: the soil sitting on the projecting edge also holds it down. In the example a 1 m extension means a 0.67 m slab is enough instead of 1.28 m.
+a3cbb72	Extending the base slab
+9234b47	Friction mobilised on the walls by the earth pressure, acting against uplift: σ′<sub>h</sub> = K<sub>0</sub> · σ′<sub>v</sub>, δ = ⅔·φ′, R<sub>d</sub> = T<sub>k</sub> / 1.4. In the car park example Λ = 1.19 with it and 1.39 without it.
+39be24a	Side wall friction
+81bbcc7	The level derived from the discharge of the ice-free flood with a probability of 1 %; in Budapest 104.24 mBf at Vigadó tér (metres above the Baltic Sea). The groundwater along the bank follows a long-lasting flood.
+deb97a1	MÁSZ – design flood level
+5ce648f	For uplift it is a geometrical datum: the characteristic level increased by a safety margin. For the 30×15 m example car park, water 1 m higher means +4500 kN, i.e. +20 % uplift force.
+78ad33f	Without friction and anchors usually only γ<sub>G;dst</sub> / γ<sub>G;stb</sub> = 1.0 / 0.9 = 1.11 – which is why water levels must be chosen cautiously.
+40f53ec	Global safety against uplift
+9b37997	The resultant of the water pressure on the base slab: γ<sub>G;dst</sub> · γ<sub>w</sub> · h<sub>w</sub> · A<sub>k</sub>, where h<sub>w</sub> is the height of the groundwater level above the underside of the base slab and γ<sub>G;dst</sub> = 1.00.
+1060bfc	Uplift force – V<sub>dst;d</sub>
+648d74c	UPL limit state: a light structure with a large volume (tank, underpass, underground car park) is lifted by the buoyancy of the water. Verification: V<sub>dst;d</sub> ≤ G<sub>stb;d</sub> + R<sub>d</sub>.
+3c34ce9	The largest contact pressure, at the edge on the side of the eccentricity. At e = B/3 it is four times the average contact pressure, and half of the base has already lifted off.
+41a038a	Edge pressure
+904ace6	The width that can be counted on for bearing resistance under an eccentric load: B′ = B − 2e. The resultant acts at the centre of the effective foundation area.
+de1a1fd	Effective width – B′
+e8ae95e	If the eccentricity exceeds one third of the width for a rectangular footing, or 0.6 times the radius for a circular one, EC7 requires special precautions. At e = B/3 the length in compression is B/2.
+9e3b137	The B/3 limit
+5d109e1	The central part of the base: if the resultant passes within it, the whole base is in compression – e ≤ B/6 for a rectangle, e ≤ r/4 for a circular footing. Earlier Hungarian practice required this.
+8e3ce86	Kern
+7c736b4	The distance from the centre of the base to the point where the vertical resultant passes through it. In DA-2* it is calculated from the characteristic actions; the partial factors do not change it.
+0085b98	Eccentricity – e
+dba5a95	The point about which the moments are taken: on hard rock the corner point; on soil – because the soil under the corner is pressed in – as a first approximation the point at B/10 from the corner.
+3f3a08f	Pivot point
+228f7fe	The moment resisting tilting, from the self-weight and the soil cover, reduced with γ<sub>G;stb</sub> = 0.9. A favourable variable load may not be included.
+7658dc2	Stabilising moment – M<sub>stb;d</sub>
+f1a53ec	The moment of the destabilising actions about the pivot point, as a design value: γ<sub>G;dst</sub> = 1.1 for permanent and γ<sub>Q;dst</sub> = 1.5 for variable actions.
+fb07306	Overturning moment – M<sub>dst;d</sub>
+3a6fb55	EQU limit state: the structure tips over as a rigid body. Verification: M<sub>dst;d</sub> ≤ M<sub>stb;d</sub>; on soil a large eccentricity also shows up in the bearing resistance check.
+5a62707	A rib projecting below the base that forces the slip surface lower, into the soil. It helps a lot in strong soil and with a smooth base; with a shallow key the safety may even get worse.
+87b2d74	The resistance of the soil in front of the footing. It is fully mobilised only after considerable displacement, so usually only a half to two thirds is used, with γ<sub>R;e</sub> = 1.4; if it may be lost, 0.
+574eb9e	Passive earth resistance – R<sub>p;d</sub>
+6c1174b	For undrained sliding the shear resistance may be at most 40 % of the vertical design force, because water or air may get between the footing and the soil. It remains in the new EC7.
+f2fe43c	The 0.4·V<sub>d</sub> limit
+5b263e8	The short-term state of a cohesive soil, when the pore water cannot drain away yet: R<sub>d</sub> = A<sub>c</sub> · c<sub>u;k</sub> / γ<sub>R;h</sub>, from the undrained shear strength.
+b255ca1	The long-term state in which the excess pore water pressure has dissipated: effective stresses and friction are used, R<sub>d</sub> = V′<sub>k</sub> · tan δ<sub>k</sub> / γ<sub>R;h</sub>.
+4e7bc5a	In drained sliding it is usually ignored: the adhesion between a cohesive soil and the footing depends strongly on the water content and the consistency.
+73bb4fc	Effective cohesion – c′
+e3357ed	A smooth base: the grains do not interlock, so only δ<sub>k</sub> = ⅔·φ′<sub>cv;k</sub> may be assumed. In WE2 this gives Λ = 1.06 instead of 0.66.
+49039c1	Precast footing
+b1277e4	The angle of shearing resistance mobilised after a large shear displacement, beyond the peak. It is used for sliding, because large displacements are typical there.
+d57ff4d	Critical state angle of shearing resistance – φ′<sub>cv;k</sub>
+705857e	The friction angle between the footing and the soil, from φ′<sub>cv;k</sub>: δ<sub>k</sub> = φ′<sub>cv;k</sub> for a base cast in situ, ⅔·φ′<sub>cv;k</sub> for a smooth precast base.
+fb55d68	Interface friction angle – δ<sub>k</sub>
+9b67a65	The pressure of the backfill on a retaining structure that can move slightly; calculated with K<sub>a</sub> = tan²(45° − φ′<sub>k</sub>/2). For sliding it is part of H<sub>d</sub>.
+00457d6	Active earth pressure
+1a3edc6	A load not perpendicular to the base, whose horizontal component may make the footing slide: earth pressure on retaining walls and abutments, the horizontal reaction at the base of frames, wind load.
+32fc548	GEO limit state: the horizontal force moves the footing along its base. Verification: H<sub>d</sub> ≤ R<sub>d</sub> + R<sub>p;d</sub>, with design approach DA-2* and γ<sub>R;h</sub> = 1.1.
+739f283	The multiplier or divisor (γ) that turns a characteristic value into a design value. EC7 gives separate sets for actions (A), soil parameters (M) and resistances (R).
+36ff169	Partial factor
+318f4ff	A cautiously estimated value of an action or a soil parameter (index k). In design approach DA-2* the whole calculation runs with it, so the eccentricity is also determined from it.
+22511c7	Characteristic value
+26d5b39	The ratio of the design values of the action and the resistance: Λ = E<sub>d</sub> / R<sub>d</sub>. If Λ ≤ 1.0, the footing satisfies the given limit state.
+1ff1b51	Utilisation – Λ
+48bb286	The design value of the force or moment resisting failure: e.g. the shear under the base, the stabilising self-weight or the shear strength that can be mobilised on the slip surface.
+453f92f	Design value of resistance – R<sub>d</sub>
+f1a14eb	The value of the force or moment causing failure, calculated with the partial factors. The general form of the check is E<sub>d</sub> ≤ R<sub>d</sub>.
+7b5c4db	Design value of the effect of actions – E<sub>d</sub>
+03b55af	Verifying that the footing, with adequate safety, does not slide, overturn or float up, and does not slip together with the surrounding soil either – each of the four has to be verified separately.
+9e4869f	Stability verification
+60ef321	Design approaches, new EC7
+81d94ec	<b>Solution</b>Every change is in its place. Press Start again to have another go.
+4b2efd3	<b>Get started!</b>Drag the cards into the right box – or tap a card and then the box.
+c256d38	<b>Done!</b>You have sorted all ${SRT.length} changes, ${st.first} of them right first time.
+c6c9179	<b>✗ Not quite – ${it.t}</b>${it.e}
+0e0a8d2	Sorted: <b>${st.done}/${SRT.length}</b> · right first time: <b>${st.first}</b>
+c69dd8e	the utilisation Λ increases
+c438129	safety increases, Λ decreases
+ea4b8b5	Improves
+e1cc57c	Changes waiting to be sorted
+267d7d4	Solution
+4c2f4fb	The support at the toe of the slope is lost – in Hong Kong in 1972 the hillside slid after a 13 m deep cut (overall stability).
+239a41d	Unsupported cut at the toe of the slope
+cfced00	The pore water pressure (r<sub>u</sub>) rises and the friction on the slip surface drops – water conditions usually govern (overall stability).
+8523d6d	Prolonged rain soaks the slope
+74bff9e	The load of the house moves away from above the critical slip surface; the effect of a slope is felt up to about 2–6·B (overall stability).
+6d22334	The house is moved further from the crest of the slope
+c109116	The full uplift force returns – which is why lowering the water is acceptable only with a monitored system (uplift).
+4be2863	The groundwater lowering pump stops
+24157f4	For the 30×15 m car park, water 1 m higher means +4500 kN, i.e. +20 % uplift force (uplift).
+ae66646	Rising groundwater around the underground car park
+109b628	The soil on the projecting edge also holds it down: with a 1 m extension a 0.67 m slab is enough instead of 1.28 m (uplift).
+7b78f8c	Extending the base slab beyond the walls
+489a5b0	The water acts as ballast: 2 m of water is about 8300 kN, so with the 0.6 m slab Λ = 0.95 (uplift).
+e2ed4ee	Temporary flooding of the lowest car park level
+5ece578	In a gust of wind the base lifts off temporarily and then sits back; under a permanent eccentric load the footing may gradually tilt (overturning).
+87378c0	Permanent earth pressure tilts the footing instead of a wind gust
+a4ea1d9	Eccentric footing: the resultant moves towards the centre of the base, the eccentricity decreases (overturning).
+ed8ceb7	Shifting the base under the resultant
+263364c	The stabilising lever arm and the self-weight grow, e/B decreases (overturning).
+876578b	A larger footing under the billboard
+621d582	The active earth pressure on the wall increases, and with it H<sub>d</sub>; on the base it is not counted as a favourable action (sliding).
+e6f3f77	Variable load on the backfill of the wall
+da8ad30	The passive resistance may be lost: if this cannot be ruled out, R<sub>p;d</sub> = 0 must be used (sliding).
+ca2c1f0	A later utility trench in front of the footing
+b29ef10	The vertical force grows, and with it the shear resistance R<sub>d</sub> = V′<sub>k</sub> · tan δ<sub>k</sub> / 1.1 (sliding).
+c962ff9	A wider base under the cantilever wall, with more soil on it
+d2419ec	Rough base: δ<sub>k</sub> = φ′<sub>cv;k</sub> instead of ⅔·φ′<sub>cv;k</sub> – in WE2, Λ = 0.66 instead of 1.06 (sliding).
+2c12200	A base cast in situ instead of a precast one
+a7f0869	Worsens
+59e63f7	All
+dd8b1a5	Basics
+ac83132	Shear key
+b3eba98	Inclined load
+4e58769!	${n} / ${GL.length} terms

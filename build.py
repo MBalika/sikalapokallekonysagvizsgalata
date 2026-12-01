@@ -18,7 +18,7 @@ def _bxt(h):  # dobozcímek középre (formázás skill) – boxtitle.inc.html a
     return h if 'id="bxt-js"' in h else h.replace('</head>', s + '</head>', 1)
 R = pathlib.Path(__file__).parent
 SRC = R / 'src'
-CLASSIC = ['app.js', 'mech.js', 'widgets.js', 'data.js', 'calc.js', 'examples.js']
+CLASSIC = ['app.js', 'mech.js', 'widgets.js', 'data.js', 'calc.js', 'examples.js', 'teszt.js']
 MODULES = ['sim3d.js', 'calc3d.js']
 SITE = 'https://sikalapokallekonysagvizsgalata.vercel.app'
 ALT = f"""<link rel="alternate" hreflang="hu" href="{SITE}/">

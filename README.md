@@ -11,7 +11,7 @@ Interaktív tananyag a BME Építőmérnöki Kar *Alapozás* tárgyához: elcsú
 - interaktív ábrák: alap–talaj érintkezés, mobilizált földellenállás, külpontosság és talpfeszültség, budapesti árvízszintek, 2D csúszólap-keresés
 - az új Eurocode 7 (igazolási esetek VC1–VC4, MFA/RFA, ütemterv)
 - 5 animációs videó (`video/v1–v5.html`, önálló HTML-lejátszók, MP4 exporttal)
-- fejezetenkénti kvízek, „melyik a kritikus?” feladat, 40 igaz/hamis állítás
+- fejezetenkénti kvízek, „melyik a kritikus?” feladat; a végén „Teszt és fogalomtár”: rendező játék (javítja vagy rontja az állékonyságot?), 40 igaz/hamis állítás (20/20), 54 fogalmas, kereshető fogalomtár ugrással a fogalom helyére (`src/teszt.js`)
 
 ## Felépítés
 - `src/` – források: `index.src.html`, `calc.src.html`, `style.css`, `calc.css`, `app.js`, `mech.js` (a szimulátorok számításai), `widgets.js`, `data.js`, `sim3d.js`, `calc.js` (kalkulátor és a 2D ábrák), `calc3d.js`, `examples.js` (mintapéldák)

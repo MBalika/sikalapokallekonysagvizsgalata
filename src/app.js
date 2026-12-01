@@ -121,7 +121,7 @@ document.addEventListener('DOMContentLoaded', () => { guardAll(document.body); l
 // ugrópontok: a célfejezet címe pontosan a ragadós fejléc + igazolólap alá kerüljön (a magasságuk képernyőnként más)
 (function stickyOffset() {
   const hd = $('.top'), lg = $('.ledger'); if (!hd) return;
-  const set = () => { const h = hd.offsetHeight + (lg ? lg.offsetHeight : 0); document.documentElement.style.scrollPaddingTop = (h + 8) + 'px'; if (lg) lg.style.top = hd.offsetHeight + 'px';
+  const set = () => { const h = hd.offsetHeight + (lg ? lg.offsetHeight : 0); document.documentElement.style.scrollPaddingTop = (h + 8) + 'px'; document.documentElement.style.setProperty('--stk', h + 'px'); if (lg) lg.style.top = hd.offsetHeight + 'px';
     // a fejezet felső térközét átugorjuk: a fejezetcím közvetlenül a sáv alatt jelenik meg
     $$('.chap[id]').forEach((sec) => { const pt = parseFloat(getComputedStyle(sec).paddingTop) || 0; sec.style.scrollMarginTop = -Math.max(0, pt - 12) + 'px'; }); };
   set(); addEventListener('resize', set, { passive: true }); addEventListener('load', set);
