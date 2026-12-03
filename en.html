@@ -940,7 +940,7 @@ main .eq .w > div { text-align: center !important; text-align-last: center; }   
         <div class="eq" style="margin-top:0"><div class="f">R<sub>d</sub> = V′<sub>k</sub> · tan δ<sub>k</sub> / γ<sub>R;h</sub></div><div class="w"><div>V′<sub>k</sub> – characteristic value of the vertical force; a variable action only if it is certain to act together with H<sub>d</sub></div><div>δ<sub>k</sub> – interface friction angle between footing and soil, from the critical state φ′<sub>cv;k</sub></div><div>γ<sub>R;h</sub> = 1.1</div></div></div>
       </div>
       <div>
-        <p style="margin-top:0">For a footing cast in situ the base is rough and the grains interlock: δ<sub>k</sub> = φ′<sub>cv;k</sub>. For a smooth precast footing only δ<sub>k</sub> = ⅔·φ′<sub>cv;k</sub> may be assumed.</p>
+        <p style="margin-top:0">For a footing cast in situ the base is rough and the grains interlock: δ<sub>k</sub> = φ′<sub>cv;k</sub>. For a smooth precast footing only δ<sub>k</sub> = ⅔·φ′<sub>cv;k</sub> may be assumed. The critical state angle φ′<sub>cv;k</sub> governs, not the peak φ′<sub>k</sub>: sliding needs a large displacement, by which time the soil along the base has passed its peak and reached the critical state.</p>
         <p>The effective cohesion (c′) should generally be ignored: the adhesion that develops between cohesive soil and the footing depends strongly on the water content and consistency.</p>
       </div>
     </div>
@@ -970,6 +970,7 @@ main .eq .w > div { text-align: center !important; text-align-last: center; }   
     <div class="cols flow">
       <div>
         <p style="margin-top:0">The full passive earth resistance is mobilised only after a significant displacement, so typically only a part of it, <b>one half to two thirds</b>, may be taken into account, with the partial factor γ<sub>R;e</sub> = 1.4.</p>
+        <p>The designer may also decide to use instead – on the safe side – the <b>at-rest earth pressure</b> (<span class="nw">K<sub>0</sub> = 1 − sin φ′</span>), which already acts at small displacements; worked example WE10 of the bearing resistance module does this too.</p>
       </div>
       <div>
         <p style="margin-top:0">It must also be borne in mind that erosion or some human intervention (e.g. a later utility trench) may remove the soil in front of the footing face, and in clay the soil may separate from the face because of seasonal changes in water content. If this cannot be ruled out, we conservatively take R<sub>p;d</sub> = 0.</p>
@@ -1159,7 +1160,7 @@ main .eq .w > div { text-align: center !important; text-align-last: center; }   
       <div>
         <h3 id="csuszolap" style="margin-top:0">Slip surface analysis</h3>
         <p>It is verified by a slope stability calculation: a circular slip surface (in layered soil, other shapes if needed), the method of slices, a search for the most unfavourable slip surface. The load of the footing enters as an action on the slices it stands above. Both the drained (c′, φ′) and the undrained (c<sub>u</sub>) states are checked; the water conditions usually govern.</p>
-        <div class="eq"><div class="f">DA-3: γ<sub>G</sub> = 1.0 · γ<sub>Q</sub> = 1.3</div><div class="w"><div>tan φ′<sub>d</sub> = tan φ′<sub>k</sub> / γ<sub>φ</sub>, c′<sub>d</sub> = c′<sub>k</sub> / γ<sub>c</sub></div><div>γ<sub>φ</sub> = γ<sub>c</sub> = 1.35, γ<sub>cu</sub> = 1.5; the M2 values recommended by EN 1997-1 are 1.25 and 1.4.</div></div></div>
+        <div class="eq"><div class="f">DA-3: γ<sub>G</sub> = 1.0 · γ<sub>Q</sub> = 1.3</div><div class="w"><div>tan φ′<sub>d</sub> = tan φ′<sub>k</sub> / γ<sub>φ</sub>, c′<sub>d</sub> = c′<sub>k</sub> / γ<sub>c</sub></div><div>In Hungarian practice (and in this module): γ<sub>φ</sub> = γ<sub>c</sub> = 1.35, γ<sub>cu</sub> = 1.5. The M2 values recommended by EN 1997-1 are γ<sub>φ</sub> = γ<sub>c</sub> = 1.25 and γ<sub>cu</sub> = 1.4 – the material factor approach (MFA) of the new Eurocode 7 also uses these.</div></div></div>
       </div>
     </div>
     <div class="panel k4" id="sim-altalanos-2d">
@@ -1232,7 +1233,7 @@ main .eq .w > div { text-align: center !important; text-align-last: center; }   
     </div>
     <div class="split">
       <div class="box" id="da2-csillag"><h4>What does the asterisk in DA-2* mean?</h4><p class="small" style="margin:0">The calculation runs with characteristic values throughout, and the partial factors are applied at the end, to the <b>effects of actions</b> and to the resistance. This is why the eccentricity and the effective base area (B′ = B − 2e) are also calculated from the characteristic actions.</p></div>
-      <div class="box"><h4>The groups of factors</h4><ul><li>A1: γ<sub>G</sub> = 1.35; γ<sub>Q</sub> = 1.5 · A2: γ<sub>G</sub> = 1.0; γ<sub>Q</sub> = 1.3</li><li>M1: all soil parameters unfactored (1.0)</li><li>M2: tan φ′ and c′ divided, for c<sub>u</sub> γ<sub>cu</sub> = 1.5</li><li>R2 (shallow foundation): γ<sub>R;v</sub> = 1.4 bearing, γ<sub>R;h</sub> = 1.1 sliding</li><li>R3: slopes, overall stability: 1.0</li></ul></div>
+      <div class="box"><h4>The groups of factors</h4><ul><li>A1: γ<sub>G</sub> = 1.35; γ<sub>Q</sub> = 1.5 · A2: γ<sub>G</sub> = 1.0; γ<sub>Q</sub> = 1.3</li><li>M1: all soil parameters unfactored (1.0)</li><li>M2 (Hungarian values): tan φ′ and c′ divided by γ<sub>φ</sub> = γ<sub>c</sub> = 1.35, for c<sub>u</sub> γ<sub>cu</sub> = 1.5</li><li>R2 (shallow foundation): γ<sub>R;v</sub> = 1.4 bearing, γ<sub>R;h</sub> = 1.1 sliding</li><li>R3: slopes, overall stability: 1.0</li></ul></div>
     </div>
     <h3 id="egyensulyi">Equilibrium limit states – with their own factors</h3>
     <p>Loss of static equilibrium (EQU), uplift (UPL) and hydraulic heave (HYD) are not tied to the design approaches: Annex A of EN 1997-1 gives a separate set of factors for each of the three.</p>
@@ -3425,7 +3426,7 @@ window.DATA = {
     { k: '1', t: 'Drained state', go: 'drenezett', d: 'The long-term state in which the excess pore water pressure has dissipated: effective stresses and friction are used, R<sub>d</sub> = V′<sub>k</sub> · tan δ<sub>k</sub> / γ<sub>R;h</sub>.' },
     { k: '1', t: 'Undrained state', go: 'drenezetlen', d: 'The short-term state of a cohesive soil, when the pore water cannot drain away yet: R<sub>d</sub> = A<sub>c</sub> · c<sub>u;k</sub> / γ<sub>R;h</sub>, from the undrained shear strength.' },
     { k: '1', t: 'The 0.4·V<sub>d</sub> limit', go: 'drenezetlen', d: 'For undrained sliding the shear resistance may be at most 40 % of the vertical design force, because water or air may get between the footing and the soil. It remains in the new EC7.' },
-    { k: '1', t: 'Passive earth resistance – R<sub>p;d</sub>', go: 'foldellenallas', d: 'The resistance of the soil in front of the footing. It is fully mobilised only after considerable displacement, so usually only a half to two thirds is used, with γ<sub>R;e</sub> = 1.4; if it may be lost, 0.' },
+    { k: '1', t: 'Passive earth resistance – R<sub>p;d</sub>', go: 'foldellenallas', d: 'The resistance of the soil in front of the footing. It is fully mobilised only after considerable displacement, so usually only a half to two thirds is used, with γ<sub>R;e</sub> = 1.4, or – as a design decision – the at-rest earth pressure; if it may be lost, 0.' },
     { k: '1', t: 'Shear key', go: 'csuszas-javitas', d: 'A rib projecting below the base that forces the slip surface lower, into the soil. It helps a lot in strong soil and with a smooth base; with a shallow key the safety may even get worse.' },
     // felborulás
     { k: '2', t: 'Overturning', go: 'felborulas', d: 'EQU limit state: the structure tips over as a rigid body. Verification: M<sub>dst;d</sub> ≤ M<sub>stb;d</sub>; on soil a large eccentricity also shows up in the bearing resistance check.' },
@@ -3455,7 +3456,7 @@ window.DATA = {
     { k: '4', t: 'Simplified Bishop method', go: 'sim-altalanos-2d', d: 'A method of slices for a circular slip surface: it takes the forces between the slices as horizontal and gives the safety from moment equilibrium, by iteration. Both the 2D and the 3D simulator use it.' },
     { k: '4', t: 'Critical slip surface', go: 'sim-altalanos-2d', d: 'The slip surface with the lowest safety, found with a series of trial circles, by a grid search. In the figure the colour of the centres shows the safety of each trial circle.' },
     { k: '4', t: 'Pore pressure ratio – r<sub>u</sub>', go: 'sim-altalanos-2d', d: 'The ratio of the pore water pressure to the pressure of the soil column above – a measure of how wet the slope is. As it grows, the friction on the slip surface decreases.' },
-    { k: '4', t: 'Strength factor – γ<sub>φ</sub>, γ<sub>c</sub>', go: 'csuszolap', d: 'The factors of set M2: tan φ′<sub>d</sub> = tan φ′<sub>k</sub> / γ<sub>φ</sub>, c′<sub>d</sub> = c′<sub>k</sub> / γ<sub>c</sub>. In Hungarian practice 1.35 (1.5 for c<sub>u</sub>); EN 1997-1 recommends 1.25 (1.4 for c<sub>u</sub>).' },
+    { k: '4', t: 'Strength factor – γ<sub>φ</sub>, γ<sub>c</sub>', go: 'csuszolap', d: 'The factors of set M2: tan φ′<sub>d</sub> = tan φ′<sub>k</sub> / γ<sub>φ</sub>, c′<sub>d</sub> = c′<sub>k</sub> / γ<sub>c</sub>. In Hungarian practice – and in this module – γ<sub>φ</sub> = γ<sub>c</sub> = 1.35 and γ<sub>cu</sub> = 1.5; the values recommended by EN 1997-1 (and the MFA factors of the new Eurocode 7) are γ<sub>φ</sub> = γ<sub>c</sub> = 1.25 and γ<sub>cu</sub> = 1.4.' },
     { k: '4', t: 'Safety on the critical circle – F<sub>d</sub>', go: 'sim-altalanos-2d', d: 'The safety on the most unfavourable slip surface, calculated with reduced strength; the utilisation is Λ = 1/F<sub>d</sub>. If F<sub>d</sub> < 1, the sliding mass moves together with the footing.' },
     // módszerek, új EC7
     { k: '5', t: 'Design approach – DA', go: 'modszerek', d: 'A combination of the factor sets for actions (A), materials (M) and resistances (R): DA-1, DA-2, DA-3. Which of them is used is chosen by the National Annex.' },
