@@ -40,7 +40,7 @@ e2299df	A1 + M1 + R2: bearing resistance and sliding of shallow foundations. The
 37b62e8	Design approach – DA
 d464419	The safety on the most unfavourable slip surface, calculated with reduced strength; the utilisation is Λ = 1/F<sub>d</sub>. If F<sub>d</sub> < 1, the sliding mass moves together with the footing.
 bf6dd17	Safety on the critical circle – F<sub>d</sub>
-d1ffaa7	The factors of set M2: tan φ′<sub>d</sub> = tan φ′<sub>k</sub> / γ<sub>φ</sub>, c′<sub>d</sub> = c′<sub>k</sub> / γ<sub>c</sub>. In Hungarian practice 1.35 (1.5 for c<sub>u</sub>); EN 1997-1 recommends 1.25 (1.4 for c<sub>u</sub>).
+1db7e22	The factors of set M2: tan φ′<sub>d</sub> = tan φ′<sub>k</sub> / γ<sub>φ</sub>, c′<sub>d</sub> = c′<sub>k</sub> / γ<sub>c</sub>. In Hungarian practice – and in this module – γ<sub>φ</sub> = γ<sub>c</sub> = 1.35 and γ<sub>cu</sub> = 1.5; the values recommended by EN 1997-1 (and the MFA factors of the new Eurocode 7) are γ<sub>φ</sub> = γ<sub>c</sub> = 1.25 and γ<sub>cu</sub> = 1.4.
 91ca462	Strength factor – γ<sub>φ</sub>, γ<sub>c</sub>
 4539889	The ratio of the pore water pressure to the pressure of the soil column above – a measure of how wet the slope is. As it grows, the friction on the slip surface decreases.
 eec7df1	Pore pressure ratio – r<sub>u</sub>
@@ -86,7 +86,7 @@ f1a53ec	The moment of the destabilising actions about the pivot point, as a desi
 fb07306	Overturning moment – M<sub>dst;d</sub>
 3a6fb55	EQU limit state: the structure tips over as a rigid body. Verification: M<sub>dst;d</sub> ≤ M<sub>stb;d</sub>; on soil a large eccentricity also shows up in the bearing resistance check.
 5a62707	A rib projecting below the base that forces the slip surface lower, into the soil. It helps a lot in strong soil and with a smooth base; with a shallow key the safety may even get worse.
-87b2d74	The resistance of the soil in front of the footing. It is fully mobilised only after considerable displacement, so usually only a half to two thirds is used, with γ<sub>R;e</sub> = 1.4; if it may be lost, 0.
+d68497e	The resistance of the soil in front of the footing. It is fully mobilised only after considerable displacement, so usually only a half to two thirds is used, with γ<sub>R;e</sub> = 1.4, or – as a design decision – the at-rest earth pressure; if it may be lost, 0.
 574eb9e	Passive earth resistance – R<sub>p;d</sub>
 6c1174b	For undrained sliding the shear resistance may be at most 40 % of the vertical design force, because water or air may get between the footing and the soil. It remains in the new EC7.
 f2fe43c	The 0.4·V<sub>d</sub> limit

@@ -53,7 +53,7 @@ e106d3c	The resistance has to be determined for two states: the <b>drained</b> s
 e908326	R<sub>d</sub> = V′<sub>k</sub> · tan δ<sub>k</sub> / γ<sub>R;h</sub>
 93213e9	V′<sub>k</sub> – characteristic value of the vertical force; a variable action only if it is certain to act together with H<sub>d</sub>
 3472e91	δ<sub>k</sub> – interface friction angle between footing and soil, from the critical state φ′<sub>cv;k</sub>
-3cc6829	For a footing cast in situ the base is rough and the grains interlock: δ<sub>k</sub> = φ′<sub>cv;k</sub>. For a smooth precast footing only δ<sub>k</sub> = ⅔·φ′<sub>cv;k</sub> may be assumed.
+e3c414f	For a footing cast in situ the base is rough and the grains interlock: δ<sub>k</sub> = φ′<sub>cv;k</sub>. For a smooth precast footing only δ<sub>k</sub> = ⅔·φ′<sub>cv;k</sub> may be assumed. The critical state angle φ′<sub>cv;k</sub> governs, not the peak φ′<sub>k</sub>: sliding needs a large displacement, by which time the soil along the base has passed its peak and reached the critical state.
 d12df38	The effective cohesion (c′) should generally be ignored: the adhesion that develops between cohesive soil and the footing depends strongly on the water content and consistency.
 5643587	Cast in situ or precast?
 57df257	For a footing cast in situ δ = φ′<sub>cv;k</sub>, for a precast one only <span class="nw">⅔·φ′<sub>cv;k</sub></span>.<br>Example: cantilever wall, V′<sub>k</sub> = 162 kN/m, H<sub>d</sub> = 65 kN/m.
@@ -113,3 +113,4 @@ cf92232	Variable destabilising: γ<sub>Q;dst</sub> = 1.5
 9b553e0	About which point do we take moments?
 ab49477	For a footing on <b>sound rock</b>, about the toe (toe line) of the footing. For a footing on <b>soil</b> – since the soil under the toe is pressed in – as a first approximation about a point <b>B/10</b> inside the toe. You can try both in the 3D simulator.
 0ccaf81	Limiting the eccentricity
+2218037	The designer may also decide to use instead – on the safe side – the <b>at-rest earth pressure</b> (<span class="nw">K<sub>0</sub> = 1 − sin φ′</span>), which already acts at small displacements; worked example WE10 of the bearing resistance module does this too.
